@@ -1733,6 +1733,18 @@
         }
       }
     },
+    "/api/Chat/unreadmsgno": {
+      "get": {
+        "tags": [
+          "Chat"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Chat/conversations": {
       "get": {
         "tags": [

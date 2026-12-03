@@ -39,8 +39,9 @@ class _HomeScreenUiState extends State<HomeScreenUi>
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
 
-  final SignalRService SignalR =
-  Get.put(SignalRService(), permanent: true);
+  final SignalRService SignalR = Get.isRegistered<SignalRService>()
+      ? Get.find<SignalRService>()
+      : Get.put(SignalRService(), permanent: true);
 
 
   @override
@@ -51,8 +52,8 @@ class _HomeScreenUiState extends State<HomeScreenUi>
         ? Provider_User_Jwt_Verify(Jwt_Token: widget.User_JwtToken, context: context)
         : Random_Jwt_Verify(Jwt_Token: widget.User_JwtToken, context: context);
 
-    if(widget.UserLogin){
-
+    if(widget.UserLogin)
+    {
       ConnectSignalR();
     }
 

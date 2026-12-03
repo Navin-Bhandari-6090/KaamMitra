@@ -1730,9 +1730,10 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         }
 
 
+
         [Authorize(Policy = "RequireProviderRole")]
         [HttpPost]
-        [RequestSizeLimit(52428800)] // 50 MB
+        [RequestSizeLimit(52428800)]
         [RequestFormLimits(MultipartBodyLengthLimit = 52428800)]
         [Route("addtaskcompletepayment")]
         public async Task<IActionResult> AddTaskCompletePayment(
@@ -1743,8 +1744,6 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             try
             {
-                Console.WriteLine("========== ADD TASK COMPLETE PAYMENT ==========");
-
                 // =========================================================
                 // 1. Validate provider from JWT
                 // =========================================================
@@ -1759,22 +1758,28 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                     return StatusCode(401, "Invalid provider JWT.");
                 }
 
-                Console.WriteLine(
-                    $"Provider UserNumber: {currentProviderNumber}");
-
                 // =========================================================
                 // 2. Validate ModelState
                 // =========================================================
 
                 if (!ModelState.IsValid)
                 {
-                    return StatusCode(
-                        400,
-                        "Data are not in correct format.");
+                    return StatusCode(400, "Data are not in correct format.");
                 }
 
                 // =========================================================
-                // 3. Validate payment method
+                // 3. Validate payment amount
+                // =========================================================
+
+                if (double.IsNaN(obj.PaymentAmount) ||
+                    double.IsInfinity(obj.PaymentAmount) ||
+                    obj.PaymentAmount < 0)
+                {
+                    return StatusCode(404, "User not found.");
+                }
+
+                // =========================================================
+                // 4. Validate payment method
                 // =========================================================
 
                 if (string.IsNullOrWhiteSpace(obj.PaymentMethod))
@@ -1808,7 +1813,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 }
 
                 // =========================================================
-                // 4. Validate payment photo
+                // 5. Validate payment photo
                 // =========================================================
 
                 if (obj.PaymentPhoto == null ||
@@ -1847,7 +1852,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 }
 
                 // =========================================================
-                // 5. Find booking belonging to this provider
+                // 6. Find booking belonging to this provider
                 // =========================================================
 
                 var booking = await Database.BookingInfos
@@ -1863,7 +1868,77 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 }
 
                 // =========================================================
-                // 6. Check provider exists and login access
+                // 7. Find service associated with this booking
+                // =========================================================
+
+                var service = await Database.ServiceInfos
+                    .FirstOrDefaultAsync(x =>
+                        x.ServiceId == booking.ServiceId);
+
+                if (service == null)
+                {
+                    return StatusCode(
+                        404,
+                        "Service not found for this booking.");
+                }
+
+                // =========================================================
+                // 8. Calculate expected amount from database
+                // =========================================================
+
+                double servicePrice;
+                double discountPercent;
+
+                if (paymentMethod == "Domestic")
+                {
+                    servicePrice = service.DomesticPrice;
+                    discountPercent = service.DomesticPriceDiscount;
+                }
+                else
+                {
+                    servicePrice = service.InternationalPrice;
+                    discountPercent = service.InternationalPriceDiscount;
+                }
+
+                if (double.IsNaN(servicePrice) ||
+                    double.IsInfinity(servicePrice) ||
+                    servicePrice < 0 ||
+                    double.IsNaN(discountPercent) ||
+                    double.IsInfinity(discountPercent) ||
+                    discountPercent < 0 ||
+                    discountPercent > 100)
+                {
+                    return StatusCode(
+                        500,
+                        "Invalid service pricing configuration.");
+                }
+
+                double calculatedPaymentAmount = Math.Round(
+                    servicePrice -
+                    (servicePrice * discountPercent / 100),
+                    2,
+                    MidpointRounding.AwayFromZero);
+
+                // =========================================================
+                // 9. Compare Flutter amount with backend amount
+                // =========================================================
+
+                if (Math.Abs(
+                        obj.PaymentAmount - calculatedPaymentAmount) > 0.001)
+                {
+                    Console.WriteLine(
+                        $"PAYMENT AMOUNT MISMATCH! Provider: {currentProviderNumber}, " +
+                        $"Booking: {obj.BookId}, Submitted: {obj.PaymentAmount}, " +
+                        $"Expected: {calculatedPaymentAmount}");
+
+                    return StatusCode(404, "User not found.");
+                }
+
+                // Always save the backend-calculated amount.
+                double finalPaymentAmount = calculatedPaymentAmount;
+
+                // =========================================================
+                // 10. Check provider exists and login access
                 // =========================================================
 
                 var provider = await Database.UserInfos
@@ -1883,7 +1958,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 }
 
                 // =========================================================
-                // 7. Find existing payment for this booking
+                // 11. Find existing payment for this booking
                 // =========================================================
 
                 var existingPayment =
@@ -1892,7 +1967,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                             x => x.BookId == obj.BookId);
 
                 // =========================================================
-                // 8. wwwroot and payment folder
+                // 12. wwwroot and payment folder
                 // =========================================================
 
                 var webRootPath = _environment.WebRootPath;
@@ -1918,7 +1993,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 }
 
                 // =========================================================
-                // 9. Save new photo
+                // 13. Save new photo
                 // =========================================================
 
                 var fileName = $"{Guid.NewGuid():N}.{extension}";
@@ -1939,20 +2014,17 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 string newRelativePath =
                     $"/{mainFolder}/{folderName}/{fileName}";
 
-             
-
                 // =========================================================
-                // 10. Update existing payment or create a new one
+                // 14. Update existing payment or create a new one
                 // =========================================================
 
                 string? oldRelativePath = null;
 
                 if (existingPayment != null)
                 {
-                    // Keep the old path for physical-file deletion.
                     oldRelativePath = existingPayment.PaymentPhoto;
 
-                    existingPayment.PaymentAmount = obj.PaymentAmount;
+                    existingPayment.PaymentAmount = finalPaymentAmount;
                     existingPayment.PaymentDate = DateTime.UtcNow;
                     existingPayment.PaymentMethod = paymentMethod;
                     existingPayment.PaymentPhoto = newRelativePath;
@@ -1968,7 +2040,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 {
                     var newPayment = new ProTaskCompletePaymentInfos
                     {
-                        PaymentAmount = obj.PaymentAmount,
+                        PaymentAmount = finalPaymentAmount,
                         PaymentDate = DateTime.UtcNow,
                         BookId = obj.BookId,
                         PaymentMethod = paymentMethod,
@@ -1987,7 +2059,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 }
 
                 // =========================================================
-                // 11. Delete old physical photo after database save
+                // 15. Delete old physical photo after database save
                 // =========================================================
 
                 if (!string.IsNullOrWhiteSpace(oldRelativePath))
@@ -2005,7 +2077,6 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                         var uploadsRoot = Path.GetFullPath(
                             Path.Combine(webRootPath, "uploads"));
 
-                        // Only delete files inside wwwroot/uploads.
                         var uploadsRootWithSeparator =
                             uploadsRoot.TrimEnd(
                                 Path.DirectorySeparatorChar)
@@ -2032,15 +2103,13 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                     }
                     catch (Exception fileEx)
                     {
-                        // Database is already updated.
-                        // Do not fail the successful payment update.
                         Console.WriteLine(
                             $"Old photo deletion error: {fileEx.Message}");
                     }
                 }
 
                 // =========================================================
-                // 12. Success
+                // 16. Success
                 // =========================================================
 
                 return Ok(
@@ -2050,10 +2119,6 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             }
             catch (Exception ex)
             {
-             
-
-                // Delete the newly uploaded file only if the database
-                // operation did not succeed.
                 if (!databaseSaved &&
                     !string.IsNullOrWhiteSpace(newPhysicalPath))
                 {
@@ -2062,6 +2127,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                         if (System.IO.File.Exists(newPhysicalPath))
                         {
                             System.IO.File.Delete(newPhysicalPath);
+
                             Console.WriteLine(
                                 "New photo deleted after failed operation.");
                         }
@@ -2079,8 +2145,9 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             }
         }
 
-     
-[Authorize(Policy = "RequireProviderRole")]
+
+
+        [Authorize(Policy = "RequireProviderRole")]
 [HttpGet]
 [Route("getprovidertaskcompletepayments")]
 public async Task<IActionResult> GetProviderTaskCompletePayments()

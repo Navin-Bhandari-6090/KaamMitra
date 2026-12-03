@@ -6,7 +6,9 @@ import 'package:app/web/bookings/view_book_file.dart';
 import 'package:app/web/bookings/view_book_video.dart';
 import 'package:app/web/common%20method/Commmon_Method.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../constant/variable.dart';
 import '../../models/BookingInfoModel.dart';
@@ -733,9 +735,9 @@ class _ProviderbookinginfodetailsscreenState
   // ---------------------------------------------------------------------------
   // DETAILS
   // ---------------------------------------------------------------------------
-  Widget _buildDetailsGrid(BookingInfoModel b) {
-    String? coords(num? lat, num? lon) =>
-        (lat == null || lon == null) ? null : "$lat, $lon";
+  Widget _buildDetailsGrid(BookingInfoModel b)
+  {
+
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -793,11 +795,13 @@ class _ProviderbookinginfodetailsscreenState
               _s(b.userPhoneNumber),
             ),
             _InfoTile(Icons.location_on_rounded, "Address", _s(b.userAddress)),
-            _InfoTile(
-              Icons.my_location_rounded,
-              "Latitude,Longitude",
-              coords(b.userLatitude, b.userLongitude),
+
+            _LocationTile(
+              label: "Latitude,Longitude",
+              lat: b.userLatitude,
+              lon: b.userLongitude,
             ),
+
             _InfoTile(
               Icons.notes_rounded,
               "Booking description",
@@ -820,11 +824,14 @@ class _ProviderbookinginfodetailsscreenState
               "Address",
               _s(b.providerAddress),
             ),
-            _InfoTile(
-              Icons.my_location_rounded,
-              "Latitude,Longitude",
-              coords(b.providerLatitude, b.providerLongitude),
+
+            _LocationTile(
+              label: "Latitude,Longitude",
+              lat: b.providerLatitude,
+              lon: b.providerLongitude,
             ),
+
+
             _InfoTile(
               Icons.notes_rounded,
               "Booking description",
@@ -1252,6 +1259,96 @@ BoxDecoration _tileDeco() => BoxDecoration(
   borderRadius: BorderRadius.circular(12),
   border: Border.all(color: _C.border),
 );
+
+class _LocationTile extends StatelessWidget {
+  final String label;
+  final num? lat;
+  final num? lon;
+
+  const _LocationTile({
+    required this.label,
+    required this.lat,
+    required this.lon,
+  });
+
+  bool get _hasCoords => lat != null && lon != null;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget content = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: _tileDeco(),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.my_location_rounded, size: 16, color: _C.mint),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label,
+                    style: const TextStyle(color: _C.muted, fontSize: 11.5)),
+                const SizedBox(height: 2),
+                Text(
+                  _hasCoords ? "$lat, $lon" : "No data available",
+                  style: TextStyle(
+                    color: _hasCoords ? _C.text : _C.muted,
+                    fontSize: 13.5,
+                    height: 1.35,
+                    fontWeight:
+                    _hasCoords ? FontWeight.w600 : FontWeight.w400,
+                    fontStyle:
+                    _hasCoords ? FontStyle.normal : FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (_hasCoords) ...[
+            const SizedBox(width: 8),
+            const Icon(Icons.open_in_new_rounded, size: 15, color: _C.mint),
+          ],
+        ],
+      ),
+    );
+
+    if (!_hasCoords) return content;
+
+    return Tooltip(
+      message: "Copy and open in Google Maps",
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => _copyAndOpenMap(lat!, lon!),
+          child: content,
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> _copyAndOpenMap(num lat, num lon) async {
+  // Open the map first, while the tap is still active, so browser pop-up
+  // blockers don't stop the new tab.
+  try {
+    final Uri uri = Uri.parse(
+        "https://www.google.com/maps/search/?api=1&query=$lat,$lon");
+    launchUrl(uri, mode: LaunchMode.externalApplication).then((ok) {
+      if (!ok) Toast.Toastmsg("Unable to open Google Maps.");
+    }).catchError((_) {
+      Toast.Toastmsg("Unable to open Google Maps.");
+    });
+  } catch (_) {
+    Toast.Toastmsg("Unable to open Google Maps.");
+  }
+
+  try {
+    await Clipboard.setData(ClipboardData(text: "$lat, $lon"));
+    Toast.Toastmsg("Coordinates copied.");
+  } catch (_) {}
+}
 
 // =============================================================================
 // SHARED UI PIECES

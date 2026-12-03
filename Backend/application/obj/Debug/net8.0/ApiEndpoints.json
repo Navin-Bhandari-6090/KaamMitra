@@ -1113,6 +1113,16 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "application.Controllers.ChatController",
+    "Method": "GetUnreadMessageCount",
+    "RelativePath": "api/Chat/unreadmsgno",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "application.Controllers.HomeController",
     "Method": "GetAllAdvertisementInfos",
     "RelativePath": "api/Home/getalladvertisementinfos",

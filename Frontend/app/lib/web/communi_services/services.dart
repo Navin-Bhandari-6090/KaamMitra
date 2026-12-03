@@ -116,22 +116,30 @@ class SignalRService extends GetxService {
     }
   }
 
+
+
+
   Future<void> ConnectSignalR({required String User_JwtToken}) async {
-    // Only the call that sets IsSignalRConnecting may reset it. A call that
-    // returns early must not clear the flag of the call that is connecting.
     bool ownsConnecting = false;
 
     try {
+
+
       if (User_JwtToken.trim().isEmpty) {
-        // print('SignalR: JWT token is missing.');
+
         return;
       }
 
       _jwt = User_JwtToken;
       _manualClose = false;
 
-      if (IsSignalRConnected || IsSignalRConnecting) {
-        // print('SignalR is already connected or connecting.');
+      if (IsSignalRConnected) {
+
+        return;
+      }
+
+      if (IsSignalRConnecting) {
+
         return;
       }
 
@@ -139,11 +147,16 @@ class SignalRService extends GetxService {
       ownsConnecting = true;
       _retryTimer?.cancel();
 
+
+
       final HubConnection hub = HubConnectionBuilder()
           .withUrl(
         Backend_Server_Url + 'chatHub',
         options: HttpConnectionOptions(
-          accessTokenFactory: () async => _jwt,
+          accessTokenFactory: () async {
+
+            return _jwt;
+          },
         ),
       )
           .withAutomaticReconnect()
@@ -151,85 +164,65 @@ class SignalRService extends GetxService {
 
       connection = hub;
 
-      // Register events BEFORE starting the connection.
       ListenForOnlineUsers();
       ListenForChatMessages();
       ListenForVideoCalls();
 
       hub.onclose(({error}) {
-        try {
-          // Ignore callbacks of an old, already replaced connection.
-          if (!identical(connection, hub)) return;
 
-          _setConnected(false);
-          IsSignalRConnecting = false;
-          OnlineUserNumbers.clear();
-          connection = null;
-
-          // print('SignalR connection closed: $error');
-          _scheduleReconnect();
-        } catch (e) {
-          // print('SignalR onclose callback error: $e');
-        }
+        if (!identical(connection, hub)) return;
+        _setConnected(false);
+        IsSignalRConnecting = false;
+        OnlineUserNumbers.clear();
+        connection = null;
+        _scheduleReconnect();
       });
 
       hub.onreconnecting(({error}) {
-        try {
-          _setConnected(false);
-          // print('SignalR reconnecting: $error');
-        } catch (e) {
-          // print('SignalR reconnecting callback error: $e');
-        }
+
+        _setConnected(false);
       });
 
       hub.onreconnected(({connectionId}) {
-        try {
-          _setConnected(true);
-          IsSignalRConnecting = false;
-          _retryAttempt = 0;
 
-          // print('SignalR reconnected: $connectionId');
-
-          // Tell the server the open chat again FIRST, then ask the screens
-          // to refetch, so the refetch already sees the Read status.
-          _restoreOpenChat().then((_) {
-            // Messages may have arrived while disconnected.
-            _emitChat('Reconnected', null);
-          });
-        } catch (e) {
-          // print('SignalR reconnected callback error: $e');
-        }
+        _setConnected(true);
+        IsSignalRConnecting = false;
+        _retryAttempt = 0;
+        _restoreOpenChat().then((_) => _emitChat('Reconnected', null));
       });
+
 
       await hub.start();
 
       _setConnected(true);
       _retryAttempt = 0;
 
-      // Restore the open chat (if a message screen is open) first.
+
       await _restoreOpenChat();
-
-      // Every successful connect asks the screens to refetch once. That also
-      // covers messages that arrived between the first page load and now.
       _emitChat('Reconnected', null);
-
-      // print('SignalR connected successfully.');
     } catch (e) {
-      // print('SignalR connection error: $e');
-      _setConnected(false);
 
-      try {
-        await connection?.stop();
-      } catch (stopError) {
-        // print('SignalR cleanup error: $stopError');
+
+      final String msg = e.toString();
+      if (msg.contains('401'))
+      {
+        // print('ConnectSignalR: server rejected the token (401)');
+      } else if (msg.contains('403'))
+      {
+        // print('ConnectSignalR: server refused the role (403)');
+      } else if (msg.contains('404'))
+      {
+        // print('ConnectSignalR: /chatHub not found (404), check the URL');
       }
 
+      _setConnected(false);
+      try {
+        await connection?.stop();
+      } catch (_) {}
       connection = null;
       _scheduleReconnect();
     } finally {
-      if (ownsConnecting) {
-        IsSignalRConnecting = false;
-      }
+      if (ownsConnecting) IsSignalRConnecting = false;
     }
   }
 

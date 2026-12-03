@@ -1,6 +1,5 @@
-2026/11/22-21:08:10.920 8be4 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.f689bf3\flutter_tools_chrome_device.ee3e09e3\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/11/22-21:08:10.947 8be4 Recovering log #4
-2026/11/22-21:08:10.949 8be4 Reusing old log C:\Users\rupak\AppData\Local\Temp\flutter_tools.f689bf3\flutter_tools_chrome_device.ee3e09e3\Default\EdgeCoupons/coupons_data.db/000004.log 
-2026/11/22-21:08:12.528 647c Level-0 table #8: started
-2026/11/22-21:08:12.531 647c Level-0 table #8: 683444 bytes OK
-2026/11/22-21:08:12.534 647c Delete type=0 #4
+2026/11/27-21:14:05.962 8408 Creating DB C:\Users\rupak\AppData\Local\Temp\flutter_tools.3046f38\flutter_tools_chrome_device.bec665cb\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/27-21:14:06.032 8408 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.3046f38\flutter_tools_chrome_device.bec665cb\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/27-21:14:07.157 6afc Level-0 table #5: started
+2026/11/27-21:14:07.160 6afc Level-0 table #5: 683273 bytes OK
+2026/11/27-21:14:07.162 6afc Delete type=0 #3

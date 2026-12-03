@@ -122,6 +122,62 @@ namespace application.Controllers
             };
         }
 
+        [HttpGet]
+        [Route("unreadmsgno")]
+        [Authorize(Policy = "RequireforAllRole")]
+        public async Task<IActionResult> GetUnreadMessageCount(
+            CancellationToken ct)
+        {
+            try
+            {
+                var userNumberClaim =
+                    User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                if (!int.TryParse(userNumberClaim, out int userNumber))
+                    return Forbid();
+
+                var user = await Database.UserInfos
+                    .FirstOrDefaultAsync(
+                        x => x.UserNumber == userNumber,
+                        ct
+                    );
+
+                if (user == null)
+                {
+                    return StatusCode(404, "User not found");
+                }
+
+                if (user.LoginAccess == false)
+                {
+                    return StatusCode(
+                        506,
+                        "You have been blocked by System. Contact KaamMitra community."
+                    );
+                }
+
+                var unreadCount = await Database.ChatInfos
+                    .AsNoTracking()
+                    .CountAsync(
+                        x => x.ReceiverNumber == userNumber &&
+                             x.Status != ChatMessageStatus.Read,
+                        ct
+                    );
+
+                return Ok(new UnreadCountDto(unreadCount));
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(501, ex.Message);
+            }
+        }
+
+        public record UnreadCountDto(int UnreadCount);
+
+
         // =====================================================================
         // NEW: conversations (one row per person, newest first, paged)
         // =====================================================================

@@ -1,17 +1,18 @@
 import 'dart:math' as math;
-
 import 'package:app/state management/getx/admin/admin_home_getx.dart';
 import 'package:app/web/admin/send_notification_user.dart';
 import 'package:app/web/admin/update_user_login_access.dart';
 import 'package:app/web/admin/user_linked_resources.dart';
-
 import 'package:app/models/NotificationsInfoModel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../common method/Commmon_Method.dart';
 import '../common method/date_time.dart';
+import '../common method/unread_message_getx.dart';
 import '../common widget/design/bolbs_background.dart';
+import '../common widget/message_app_bar_icon.dart';
+import '../communi_services/services.dart';
+import '../communication/chat/chat_screen.dart';
 import 'Booking_pro_task_complete_pay.dart';
 import 'add_del_advertisement_screen.dart';
 import 'add_del_services.dart';
@@ -98,11 +99,22 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   @override
   void initState() {
     super.initState();
+
     try {
       Admin_Jwt_Verify(Jwt_Token: widget.User_JwtToken, context: context);
-    } catch (_) {}
+    } catch (_) {
+      Logout(context: context);
+    }
+
     c = Get.put(AdminHomeGetx(), tag: _tag)
       ..init(email: widget.User_Email, jwtToken: widget.User_JwtToken);
+
+    final SignalRService signal = Get.isRegistered<SignalRService>()
+        ? Get.find<SignalRService>()
+        : Get.put(SignalRService(), permanent: true);
+
+    signal.ConnectSignalR(User_JwtToken: widget.User_JwtToken);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) c.loadAll(context);
     });
@@ -112,6 +124,26 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   void dispose() {
     Get.delete<AdminHomeGetx>(tag: _tag);
     super.dispose();
+  }
+
+  // Add inside _AdminHomeScreenState:
+  Future<void> _openMessages() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ChatScreen(
+          User_JwtToken: widget.User_JwtToken,
+          CurrentUserNumber: widget.User_Number,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _refreshAll() async {
+    await Future.wait([
+      c.loadAll(context),
+      MessageNotificationGetx.Ensure().Refresh(context),
+    ]);
   }
 
   void _go(Widget Function() page) {
@@ -359,13 +391,21 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
           style: TextStyle(
               color: _C.text, fontSize: 17, fontWeight: FontWeight.w700),
         ),
+
+
+// In AppBar actions, replace the refresh and add the message icon:
         actions: [
           Obx(() => _AppIconButton(
             tip: 'Refresh',
             icon: Icons.refresh_rounded,
             loading: c.isLoading.value,
-            onTap: () => c.loadAll(context),
+            onTap: _refreshAll,
           )),
+          const SizedBox(width: 8),
+          MessageAppBarIcon(
+            jwt: widget.User_JwtToken,
+            onOpen: _openMessages,
+          ),
           const SizedBox(width: 8),
           Obx(() => _BellButton(
             hasNew: c.hasNew,
@@ -374,6 +414,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
           )),
           const SizedBox(width: 12),
         ],
+
+
+
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(height: 1, color: _C.border),

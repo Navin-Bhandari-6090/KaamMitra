@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart' hide Toast;
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 import 'package:velocity_x/velocity_x.dart';
@@ -16,6 +18,7 @@ import '../../models/ChatInfoModel.dart';
 import '../authentication/Error_page.dart';
 import '../common widget/toast.dart';
 import '../../../constant/variable.dart';
+import '../communi_services/services.dart';
 
 // Method to handle API response and save data if status code is 200
 Future<void> handleResponse(Map<String, dynamic> responseData) async
@@ -238,6 +241,7 @@ Future<void> Random_Jwt_Verify({required String Jwt_Token,required BuildContext 
     if (Result == 1) {
       return;
     } else {
+      // in _logout(), before Logout(context: context)
       Logout(context: context);
 
       return;
@@ -314,8 +318,10 @@ Future<void> All_User_Jwt_Verify({required String Jwt_Token,required BuildContex
 
 Future<void> Logout({required BuildContext context})async{
   try {
+    ClearFilesValues();
     await Clear_User_Data();
     await Random_token_Clear();
+    await Get.find<SignalRService>().DisconnectSignalR();
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => ErrorPage()),

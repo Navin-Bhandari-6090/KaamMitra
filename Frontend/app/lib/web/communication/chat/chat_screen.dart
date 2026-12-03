@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:app/web/common%20method/Commmon_Method.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -80,7 +81,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
-
+    All_User_Jwt_Verify(Jwt_Token: widget.User_JwtToken, context: context);
     try {
       Controller = ChatScreenController.Ensure();
       Controller.ResetSearch();
@@ -88,7 +89,6 @@ class _ChatScreenState extends State<ChatScreen> {
         JwtToken: widget.User_JwtToken,
         UserNumber: widget.CurrentUserNumber,
       );
-
       _scroll.addListener(_onScroll);
     } catch (e) {
       // print('ChatScreen initState error: $e');
@@ -104,7 +104,6 @@ class _ChatScreenState extends State<ChatScreen> {
     } catch (e) {
       // print('ChatScreen dispose error: $e');
     }
-
     // The controller and the SignalR connection stay alive on purpose.
     super.dispose();
   }

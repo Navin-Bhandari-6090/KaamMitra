@@ -254,6 +254,7 @@ namespace application.Controllers
 
 
 
+        [Authorize(Policy = "RequireAdminRole")]
         [HttpPost]
         [Route("addadvertisement")]
         [RequestSizeLimit(2_147_483_648)]

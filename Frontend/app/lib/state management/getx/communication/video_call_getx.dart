@@ -313,8 +313,16 @@ class VideoCallGetx extends GetxController {
     try {
       await _renderersReady;
 
+      // Audio processing: echo cancellation removes the other side's voice
+      // from our microphone, noise suppression removes steady background
+      // sound (fans, hum, traffic), and auto gain keeps the voice level even.
       _localStream = await navigator.mediaDevices.getUserMedia({
-        'audio': true,
+        'audio': {
+          'echoCancellation': true,
+          'noiseSuppression': true,
+          'autoGainControl': true,
+          'channelCount': 1,
+        },
         'video': {
           'facingMode': 'user',
           'width': {'ideal': 1280},
@@ -488,6 +496,55 @@ class VideoCallGetx extends GetxController {
   }
 
   // ===========================================================================
+  // OPUS AUDIO TUNING
+  // Rewrites the Opus audio line of an SDP (the audio codec used by WebRTC):
+  //   stereo=0        mono voice, less data to carry background sound
+  //   useinbandfec=1  error correction, fewer dropouts on weak networks
+  //   usedtx=1        silence suppression while nobody speaks
+  //   maxaveragebitrate=32000  a 32 kbps cap, enough for clear voice
+  // Returns the SDP unchanged if no Opus line is found, so a call never fails
+  // because of this step.
+  // ===========================================================================
+  String? _tuneOpus(String? sdp) {
+    if (sdp == null) return null;
+
+    final List<String> lines = sdp.split('\r\n');
+    final RegExp opusMap = RegExp(r'^a=rtpmap:(\d+) opus/48000');
+
+    String? pt;
+    for (final String l in lines) {
+      final RegExpMatch? m = opusMap.firstMatch(l);
+      if (m != null) {
+        pt = m.group(1);
+        break;
+      }
+    }
+    if (pt == null) return sdp;
+
+    const String params =
+        'maxaveragebitrate=32000;stereo=0;sprop-stereo=0;useinbandfec=1;usedtx=1';
+
+    bool found = false;
+    final List<String> out = <String>[];
+
+    for (final String l in lines) {
+      if (l.startsWith('a=fmtp:$pt ')) {
+        found = true;
+        out.add('$l;$params');
+      } else {
+        out.add(l);
+      }
+    }
+
+    if (!found) {
+      final int idx = out.indexWhere((l) => l.startsWith('a=rtpmap:$pt '));
+      if (idx >= 0) out.insert(idx + 1, 'a=fmtp:$pt $params');
+    }
+
+    return out.join('\r\n');
+  }
+
+  // ===========================================================================
   // ICE CANDIDATE HANDLING
   // ===========================================================================
 
@@ -615,13 +672,14 @@ class VideoCallGetx extends GetxController {
 
       await _createPeer();
       final RTCSessionDescription offer = await _pc!.createOffer();
-      await _pc!.setLocalDescription(offer);
+      final String? offerSdp = _tuneOpus(offer.sdp);
+      await _pc!.setLocalDescription(RTCSessionDescription(offerSdp, offer.type));
       _log('Offer created and set as local description');
 
       await _signal!.SendCallOffer(
         ReceiverNumber: otherNumber,
         CallId: _callId!,
-        Offer: {'sdp': offer.sdp, 'type': offer.type},
+        Offer: {'sdp': offerSdp, 'type': offer.type},
       );
       _log('Offer SENT to user $otherNumber');
 
@@ -637,7 +695,6 @@ class VideoCallGetx extends GetxController {
       _busy = false;
     }
   }
-
 
   // My own user number (only used to build a unique call id).
   int _myNumber() {
@@ -693,13 +750,14 @@ class VideoCallGetx extends GetxController {
         await _flushRemoteCandidates();
 
         final RTCSessionDescription answer = await _pc!.createAnswer();
-        await _pc!.setLocalDescription(answer);
+        final String? answerSdp = _tuneOpus(answer.sdp);
+        await _pc!.setLocalDescription(RTCSessionDescription(answerSdp, answer.type));
         _log('Answer created and set as local description');
 
         await _signal!.SendCallAnswer(
           ReceiverNumber: _peer,
           CallId: _callId!,
-          Answer: {'sdp': answer.sdp, 'type': answer.type},
+          Answer: {'sdp': answerSdp, 'type': answer.type},
         );
         _log('Answer SENT to user $_peer');
 
@@ -761,10 +819,15 @@ class VideoCallGetx extends GetxController {
     }
   }
 
-  // UI only for now. Speaker routing needs native audio APIs.
-  void toggleSpeaker() {
+  // Switches the audio output between the speaker and the earpiece. The
+  // speaker is the usual cause of echo, so the echo canceller works best
+  // when the speaker is off.
+  Future<void> toggleSpeaker() async {
     try {
       speakerOn.toggle();
+      if (!kIsWeb) {
+        await Helper.setSpeakerphoneOn(speakerOn.value);
+      }
     } catch (e) {
       _log('toggleSpeaker ERROR: $e');
     }
@@ -954,6 +1017,12 @@ class VideoCallGetx extends GetxController {
         const Duration(seconds: 1),
             (_) => callSeconds.value++,
       );
+
+      // Apply the saved output route now that audio is flowing.
+      if (!kIsWeb) {
+        Helper.setSpeakerphoneOn(speakerOn.value).catchError((_) {});
+      }
+
       _log('=== CALL CONNECTED ===');
     } catch (e) {
       _log('_markConnected ERROR: $e');

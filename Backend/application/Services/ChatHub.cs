@@ -17,7 +17,7 @@ namespace application.Services
     //   - Delivered (on connect) and Read (on open chat) status updates
     //   - video-call signaling
     //   - NotifyNewMessage (OLD flow, kept so the old message screen still works)
-    [Authorize(Policy = "RequireProviderUserRole")]
+    [Authorize(Policy = "RequireforAllRole")]
     public class ChatHub : Hub
     {
         private readonly DatabaseController Database;

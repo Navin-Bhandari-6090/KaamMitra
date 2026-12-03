@@ -1,13 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui';
-
+import 'package:app/web/common%20method/Commmon_Method.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-
 import '../../../state management/getx/communication/message_screen_getx.dart';
 import '../../../state management/getx/communication/video_call_getx.dart';
-
 import '../../common method/communicationcommonmethod.dart';
 import '../../profile/provider_user/select_shared_media.dart';
 import 'chat_screen.dart';
@@ -103,7 +101,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
   @override
   void initState() {
     super.initState();
-
+    All_User_Jwt_Verify(Jwt_Token: widget.User_JwtToken, context: context);
     try {
       _tag = 'Chat_${widget.CurrentUserNumber}_${widget.ReceiverNumber}';
 

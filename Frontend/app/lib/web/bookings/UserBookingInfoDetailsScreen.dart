@@ -569,6 +569,15 @@ class _UserbookinginfodetailsscreenState
               _InfoTile(
                   Icons.location_on_rounded, "Address", _s(b.userAddress)),
 
+
+
+              Expanded(
+                child: Text("User current location.",
+                    style: const TextStyle(color: _C.muted, fontSize: 12.5
+                    )
+                ),
+              ),
+
               _LocationTile(
                 label: "Latitude,Longitude",
                 lat: b.userLatitude,
@@ -589,6 +598,14 @@ class _UserbookinginfodetailsscreenState
                   _s(b.providerPhoneNumber)),
               _InfoTile(
                   Icons.location_on_rounded, "Address", _s(b.providerAddress)),
+
+
+              Expanded(
+                child: Text("Provider current location.",
+                    style: const TextStyle(color: _C.muted, fontSize: 12.5
+                    )
+                ),
+              ),
 
               _LocationTile(
                 label: "Latitude,Longitude",
@@ -1699,7 +1716,9 @@ class _StatusTile extends StatelessWidget {
         children: [
           Expanded(
             child: Text(label,
-                style: const TextStyle(color: _C.muted, fontSize: 12.5)),
+                style: const TextStyle(color: _C.muted, fontSize: 12.5
+                )
+            ),
           ),
           const SizedBox(width: 8),
           Flexible(

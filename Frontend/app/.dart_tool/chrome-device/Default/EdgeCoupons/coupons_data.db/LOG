@@ -1,5 +1,18 @@
-2026/11/27-21:14:05.962 8408 Creating DB C:\Users\rupak\AppData\Local\Temp\flutter_tools.3046f38\flutter_tools_chrome_device.bec665cb\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/11/27-21:14:06.032 8408 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.3046f38\flutter_tools_chrome_device.bec665cb\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/11/27-21:14:07.157 6afc Level-0 table #5: started
-2026/11/27-21:14:07.160 6afc Level-0 table #5: 683273 bytes OK
-2026/11/27-21:14:07.162 6afc Delete type=0 #3
+2026/12/05-23:23:37.735 7154 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/05-23:23:37.738 7154 Recovering log #9
+2026/12/05-23:23:37.739 7154 Reusing old log C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default\EdgeCoupons/coupons_data.db/000009.log 
+2026/12/05-23:23:37.740 7154 Delete type=0 #4
+2026/12/05-23:23:37.740 7154 Delete type=0 #7
+2026/12/05-23:23:37.740 7154 Delete type=0 #8
+2026/12/05-23:23:37.741 7154 Delete type=2 #9
+2026/12/05-23:28:10.456 8c6c Level-0 table #13: started
+2026/12/05-23:28:10.463 8c6c Level-0 table #13: 683444 bytes OK
+2026/12/05-23:28:10.466 8c6c Delete type=0 #9
+2026/12/05-23:28:10.468 3c18 Compacting 4@0 + 0@1 files
+2026/12/05-23:28:10.474 3c18 Generated table #14@0: 4 keys, 683351 bytes
+2026/12/05-23:28:10.474 3c18 Compacted 4@0 + 0@1 files => 683351 bytes
+2026/12/05-23:28:10.476 3c18 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/05-23:28:10.477 3c18 Delete type=2 #7
+2026/12/05-23:28:10.477 3c18 Delete type=2 #8
+2026/12/05-23:28:10.477 3c18 Delete type=2 #10
+2026/12/05-23:28:10.477 3c18 Delete type=2 #13

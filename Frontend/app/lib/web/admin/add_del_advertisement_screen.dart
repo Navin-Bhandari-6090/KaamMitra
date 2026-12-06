@@ -64,7 +64,8 @@ class _AdvertisementScreenState extends State<AdvertisementScreen> {
   }
 
   @override
-  void dispose() {
+  void dispose()
+  {
     try {
       Get.delete<AddDelAdsGetx>(tag: _tag);
     } catch (obj) {

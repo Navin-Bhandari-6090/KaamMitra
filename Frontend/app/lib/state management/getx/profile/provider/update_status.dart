@@ -13,6 +13,7 @@ class UpdateStatusGetx extends GetxController {
   final Toastget _toast = Toastget();
 
   String _jwt = '';
+  String _email = '';
 
   // True while the request runs (loader + disabled button).
   final RxBool isBusy = false.obs;
@@ -25,6 +26,7 @@ class UpdateStatusGetx extends GetxController {
     _jwt = jwt;
     isBusy.value = false;
     resultCode.value = 0;
+    _email= _email;
   }
 
   Future<void> verifyJwt(BuildContext context) async {
@@ -66,7 +68,7 @@ class UpdateStatusGetx extends GetxController {
           context,
           MaterialPageRoute(
             builder: (context) =>
-                HomeScreenUi(UserLogin: true, User_JwtToken: _jwt),
+                HomeScreenUi(UserLogin: true, User_JwtToken: _jwt, User_Email: _email,),
           ),
               (route) => false,
         );

@@ -15,12 +15,15 @@ import '../profile/provider/Provider_Profile.dart';
 class Header extends StatelessWidget {
   final bool UserLogin;
   final String User_JwtToken;
+  final String User_Email;
+
   final commonGetxCont = Get.put(HeaderGetX());
 
   Header({
     super.key,
     required this.UserLogin,
     required this.User_JwtToken,
+    required this.User_Email,
   });
 
   // ============================================================
@@ -87,7 +90,7 @@ class Header extends StatelessWidget {
               builder: (context) {
                 return HomeScreenUi(
                   UserLogin: UserLogin,
-                  User_JwtToken: User_JwtToken,
+                  User_JwtToken: User_JwtToken, User_Email: User_Email,
                 );
               },
             ),
@@ -414,6 +417,10 @@ class Header extends StatelessWidget {
         // ==========================================
 
         if (value == 0) {
+          final box =
+          await Hive.openBox('User_Data');
+          String User_Email =
+          box.get('user_email');
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
@@ -421,6 +428,7 @@ class Header extends StatelessWidget {
                 return HomeScreenUi(
                   UserLogin: UserLogin,
                   User_JwtToken: User_JwtToken,
+                  User_Email: User_Email!,
                 );
               },
             ),
@@ -847,7 +855,7 @@ class Header extends StatelessWidget {
                                       return HomeScreenUi(
                                         UserLogin: UserLogin,
                                         User_JwtToken:
-                                        User_JwtToken,
+                                        User_JwtToken, User_Email: User_Email,
                                       );
                                     },
                                   ),

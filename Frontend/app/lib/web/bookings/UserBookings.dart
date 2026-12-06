@@ -287,7 +287,7 @@ class _UserBookingScreenUserState extends State<UserBookingScreenUser>
                           children: [
                             Header(
                               UserLogin: widget.UserLogin,
-                              User_JwtToken: widget.Current_User_JwtToken,
+                              User_JwtToken: widget.Current_User_JwtToken, User_Email:widget.Current_User_Email,
                             ),
                             Center(
                               child: ConstrainedBox(

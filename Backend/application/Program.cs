@@ -17,7 +17,9 @@ var corsUrl = new[]
 {
     "https://navinbhandari2002.github.io",
     "http://localhost:64045",
-     "http://localhost:64046"
+     "http://localhost:64046",
+     "http://localhost:64047",
+      "http://localhost:64048"
 };
 
 var builder = WebApplication.CreateBuilder(args);

@@ -796,6 +796,15 @@ class _ProviderbookinginfodetailsscreenState
             ),
             _InfoTile(Icons.location_on_rounded, "Address", _s(b.userAddress)),
 
+
+            Expanded(
+              child: Text("Customer current location.",
+                  style: const TextStyle(color: _C.muted, fontSize: 12.5
+                  )
+              ),
+            ),
+
+
             _LocationTile(
               label: "Latitude,Longitude",
               lat: b.userLatitude,
@@ -824,6 +833,15 @@ class _ProviderbookinginfodetailsscreenState
               "Address",
               _s(b.providerAddress),
             ),
+
+
+            Expanded(
+              child: Text("Provider current location.",
+                  style: const TextStyle(color: _C.muted, fontSize: 12.5
+                  )
+              ),
+            ),
+
 
             _LocationTile(
               label: "Latitude,Longitude",

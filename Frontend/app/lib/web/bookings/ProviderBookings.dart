@@ -305,6 +305,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                             Header(
                               UserLogin: widget.UserLogin,
                               User_JwtToken: widget.Current_User_JwtToken,
+                              User_Email: widget.Current_User_Email,
                             ),
                             Center(
                               child: ConstrainedBox(

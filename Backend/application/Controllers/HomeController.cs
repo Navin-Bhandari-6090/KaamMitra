@@ -134,10 +134,13 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             }
             catch (Exception ex)
             {
-                return StatusCode(
+
+                return StatusCode
+                    (
                     500,
                     $"An error occurred while getting advertisement information: {ex.Message}"
                 );
+
             }
         }
 

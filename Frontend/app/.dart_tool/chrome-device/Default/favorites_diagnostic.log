@@ -16,3 +16,32 @@
 2026-11-27 15:29:05.828: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
 2026-11-27 15:29:11.415: [INFO] Sync initialization duration: 5472ms
 2026-11-27 15:30:13.630: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-05 13:27:58.842: [INFO] CurrentProfilePath: C:\Users\rupak\AppData\Local\Temp\flutter_tools.b1bc0fbe\flutter_tools_chrome_device.a5140c9c\Default
+2026-12-05 13:27:58.842: [INFO] Profiles total count: 1
+2026-12-05 13:27:58.842: [INFO] Profile: name=Your Chrome path=C:\Users\rupak\AppData\Local\Temp\flutter_tools.b1bc0fbe\flutter_tools_chrome_device.a5140c9c\Default lastActive=null
+2026-12-05 13:27:58.842: [INFO] LastUsedProfileDir: C:\Users\rupak\AppData\Local\Temp\flutter_tools.b1bc0fbe\flutter_tools_chrome_device.a5140c9c\Default
+2026-12-05 13:27:58.842: [INFO] VisibilityChanged: 0
+2026-12-05 13:27:58.905: [INFO] OnDoneLoading sync enabled: 0
+2026-12-05 13:27:58.905: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-05 13:27:58.905: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-05 13:27:58.905: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-05 13:27:58.909: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-05 13:28:02.406: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-05 13:28:02.418: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-05 13:28:02.445: [INFO] Primary account changed.
+2026-12-05 13:28:02.445: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-05 13:28:02.453: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-05 13:28:02.470: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-05 13:28:05.768: [INFO] Sync initialization duration: 3200ms
+2026-12-05 17:35:48.958: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-05 17:38:14.792: [INFO] CurrentProfilePath: C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default
+2026-12-05 17:38:14.792: [INFO] Profiles total count: 1
+2026-12-05 17:38:14.792: [INFO] Profile: name=Your Chrome path=C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default lastActive=null
+2026-12-05 17:38:14.792: [INFO] LastUsedProfileDir: C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default
+2026-12-05 17:38:14.792: [INFO] VisibilityChanged: 0
+2026-12-05 17:38:14.950: [INFO] OnDoneLoading sync enabled: 1
+2026-12-05 17:38:14.950: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-05 17:38:14.950: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-05 17:38:14.950: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-05 17:38:19.567: [INFO] Sync initialization duration: 4607ms
+2026-12-06 17:01:04.102: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

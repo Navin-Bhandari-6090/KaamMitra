@@ -2,6 +2,7 @@ import 'package:app/state%20management/bloc/common%20state/common_variable_bloc.
 import 'package:app/web/authentication/Error_page.dart';
 import 'package:app/web/common%20method/Commmon_Method.dart';
 import 'package:app/web/admin/Admin_Home_Screenn.dart';
+import 'package:app/web/communication/chat/com_binding.dart';
 import 'package:app/web/home/Home_Screen.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
@@ -140,16 +141,16 @@ class MyApp extends StatelessWidget
     Widget HomeScreen;
     if(Result==1 && UserLogin==false)
     {
-      HomeScreen=HomeScreenUi(UserLogin: false, User_JwtToken:User_JwtToken,);
+      HomeScreen=HomeScreenUi(UserLogin: false, User_JwtToken:User_JwtToken, User_Email: User_Email,);
     }
     else if(Result==1 && UserLogin==true && User_Role=="admin"){
       HomeScreen=AdminHomeScreen(User_Role: User_Role, User_JwtToken:User_JwtToken, User_Email:User_Email, User_Number: User_Number,);
     }
     else if(Result==1 && UserLogin==true && User_Role=="user"){
-      HomeScreen=HomeScreenUi(User_JwtToken:User_JwtToken,UserLogin: true,);
+      HomeScreen=HomeScreenUi(User_JwtToken:User_JwtToken,UserLogin: true,User_Email: User_Email,);
     }
     else if(Result==1 && UserLogin==true && User_Role=="provider"){
-      HomeScreen=HomeScreenUi(User_JwtToken:User_JwtToken,UserLogin:true);
+      HomeScreen=HomeScreenUi(User_JwtToken:User_JwtToken,UserLogin:true,User_Email: User_Email,);
     }
     else
     {
@@ -166,7 +167,8 @@ class MyApp extends StatelessWidget
           ),
         ],
         child: GetMaterialApp(
-    debugShowCheckedModeBanner: false,
+            initialBinding: CommunicationBinding(),
+          debugShowCheckedModeBanner: false,
         title: 'Flutter Demo',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),

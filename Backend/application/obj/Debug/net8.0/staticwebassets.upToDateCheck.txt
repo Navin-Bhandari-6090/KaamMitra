@@ -43,3 +43,7 @@ wwwroot\uploads\service-resources\videos\05230e8b050047ff81fa8a644f4adf54.mp4
 wwwroot\uploads\service-resources\videos\886a1381-8e09-4464-a2be-ef2485b39341.mp4
 wwwroot\uploads\service-resources\videos\cbc4eafa-18fa-42c7-b0ca-f57d91279456.mp4
 wwwroot\uploads\service-resources\videos\fdd705dce22a4af497251e5db9eb288d.mp4
+wwwroot\uploads\advertisements\photos\f5d2cccb-833f-446a-89c9-22e084b1cd96.jpg
+wwwroot\uploads\advertisements\videos\ae8637d6-cd94-429e-9b60-2f7df7e02a03.mp4
+wwwroot\uploads\advertisements\photos\90eb864b-c022-44cf-aca3-89effae830e4.png
+wwwroot\uploads\advertisements\videos\88a61090-5f21-4986-8dd6-d79d40288bdf.mp4

@@ -155,7 +155,7 @@ class LoginController extends GetxController
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(builder: (context) {
-              return HomeScreenUi(UserLogin: true, User_JwtToken: token);
+              return HomeScreenUi(UserLogin: true, User_JwtToken: token, User_Email: email,);
             }),
                 (route) => false,
           );

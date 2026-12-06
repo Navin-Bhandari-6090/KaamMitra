@@ -10,30 +10,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ea0711fc-b2a5-4c06-9de5-88ca3a11a0f6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/ProjectEvaluation/application.metadata.v10.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/ProjectEvaluation/application.metadata.v10.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/ProjectEvaluation/application.projects.v10.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/ProjectEvaluation/application.projects.v10.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/DesignTimeBuild/.dtbcache.v2" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/DesignTimeBuild/.dtbcache.v2" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/FileContentIndex/05b20d14-e59a-4d14-b5fa-8a1c6e4099aa.vsidx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/FileContentIndex/95ce0e3a-983c-45db-9160-42732c600784.vsidx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.futdcache.v2" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.futdcache.v2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/FileContentIndex/c2fc183a-49b1-4b22-8911-4c2e403c25f6.vsidx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/FileContentIndex/de20e78c-257b-497b-924f-844a422da307.vsidx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/FileContentIndex/e5922558-649c-496a-b0cb-194d858412b2.vsidx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.suo" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.suo" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.backup.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.backup.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/Controllers/AdminController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/Controllers/AdminController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/Controllers/BookingController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/Controllers/BookingController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/Controllers/ChatController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/Controllers/ChatController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/Services/ChatHub.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/Services/ChatHub.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/Controllers/HomeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/Controllers/HomeController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.exe" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.staticwebassets.endpoints.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.staticwebassets.endpoints.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.staticwebassets.runtime.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.staticwebassets.runtime.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/ApiEndpoints.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/ApiEndpoints.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/EndpointInfo/application.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/EndpointInfo/application.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/apphost.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.csproj.FileListAbsolute.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.sourcelink.json" afterDir="false" />
@@ -48,18 +41,14 @@
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/staticwebassets.build.json.cache" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/staticwebassets.build.json.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/staticwebassets.development.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/staticwebassets.development.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/staticwebassets.upToDateCheck.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/staticwebassets.upToDateCheck.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Account Web Data" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Account Web Data" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Affiliation Database" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Affiliation Database" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Bookmarks" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Bookmarks" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Bookmarks.bak" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Bookmarks.bak" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/DIPS" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/DIPS" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000004.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000004.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000005.ldb" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000005.ldb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000007.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000007.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000008.ldb" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/000008.ldb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/LOG.old" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/MANIFEST-000001" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeCoupons/coupons_data.db/MANIFEST-000001" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeHubAppUsage/EdgeHubAppUsageSQLite.db" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeHubAppUsage/EdgeHubAppUsageSQLite.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeSessions/SessionRestoreLog" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EdgeSessions/SessionRestoreLog" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EncryptedBookmarks2" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EncryptedBookmarks2" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EncryptedBookmarks2.bak" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/EncryptedBookmarks2.bak" afterDir="false" />
@@ -74,8 +63,6 @@
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Extension State/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Extension State/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Extension State/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Extension State/LOG.old" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Favicons" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Favicons" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/GCM Store/Encryption/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/GCM Store/Encryption/LOG" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/GCM Store/Encryption/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/GCM Store/Encryption/LOG.old" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/History" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/History" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Local Extension Settings/jdiccldimpdaibmpdkjnbmckianbfold/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Local Extension Settings/jdiccldimpdaibmpdkjnbmckianbfold/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Local Storage/leveldb/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Local Storage/leveldb/000003.log" afterDir="false" />
@@ -83,27 +70,22 @@
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Local Storage/leveldb/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Local Storage/leveldb/LOG.old" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Login Data" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Login Data" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Login Data For Account" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Login Data For Account" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network Action Predictor" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network Action Predictor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Cookies" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Cookies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Device Bound Sessions" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Device Bound Sessions" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Network Persistent State" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Network Persistent State" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Reporting and NEL" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Reporting and NEL" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/TransportSecurity" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/TransportSecurity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Trust Tokens" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Network/Trust Tokens" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Preferences" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Preferences" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Secure Preferences" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Secure Preferences" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/ServerCertificate" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/ServerCertificate" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Service Worker/Database/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Service Worker/Database/000003.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Service Worker/Database/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Service Worker/Database/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Service Worker/Database/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Service Worker/Database/LOG.old" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Session Storage/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Session Storage/000003.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Session Storage/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Session Storage/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Shared Dictionary/cache/index-dir/the-real-index" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Shared Dictionary/cache/index-dir/the-real-index" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Shared Dictionary/db" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Shared Dictionary/db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Shortcuts" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Shortcuts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Site Characteristics Database/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Site Characteristics Database/000003.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Site Characteristics Database/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Site Characteristics Database/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Site Characteristics Database/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Site Characteristics Database/LOG.old" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Local Storage/leveldb/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Local Storage/leveldb/000003.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Local Storage/leveldb/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Local Storage/leveldb/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Session Storage/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Session Storage/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Shared Dictionary/cache/index-dir/the-real-index" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Shared Dictionary/cache/index-dir/the-real-index" afterDir="false" />
@@ -117,100 +99,31 @@
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Web Data" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Web Data" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/WebStorage/QuotaManager" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/WebStorage/QuotaManager" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Workspaces/Logs/Workspaces Diagnostic Log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/Workspaces/Logs/Workspaces Diagnostic Log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/declarative_performance_observer.db" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/declarative_performance_observer.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/favorites_diagnostic.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/favorites_diagnostic.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/heavy_ad_intervention_opt_out.db" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/heavy_ad_intervention_opt_out.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/load_statistics.db" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/load_statistics.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/settings_diagnostic.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/settings_diagnostic.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/000003.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/LOG.old" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/MANIFEST-000001" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/MANIFEST-000001" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/metadata/000003.log" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/metadata/000003.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/metadata/LOG" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/metadata/LOG" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/metadata/LOG.old" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/chrome-device/Default/shared_proto_db/metadata/LOG.old" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/extension_discovery/vs_code.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/package_graph.json" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_graph.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/b0e3459dbdb54a0ed3007838b5a6bfb1.cache.dill.track.dill" beforeDir="false" afterPath="$PROJECT_DIR$/build/b0e3459dbdb54a0ed3007838b5a6bfb1.cache.dill.track.dill" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/.last_build_id" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/AssetManifest.bin" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/AssetManifest.bin.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/FontManifest.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/NOTICES" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/fonts/sans_bold.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/fonts/sans_regular.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/fonts/sans_semibold.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/images/error/error01.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/images/logo/app_logo.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/images/payment/nepal.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/images/payment/paypal.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/assets/images/profile/u_p_p_1.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/fonts/MaterialIcons-Regular.otf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/fluttertoast/assets/toastify.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/fluttertoast/assets/toastify.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/media_kit/assets/web/hls1.4.10.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/fonts/RobotoMono-Regular.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/dark/highlight.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/dark/squiggly.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/dark/strikethrough.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/dark/underline.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/light/highlight.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/light/squiggly.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/light/strikethrough.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/syncfusion_flutter_pdfviewer/assets/icons/light/underline.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/packages/wakelock_plus/assets/no_sleep.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/shaders/ink_sparkle.frag" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/assets/shaders/stretch_effect.frag" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/canvaskit.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/canvaskit.js.symbols" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/canvaskit.wasm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/chromium/canvaskit.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/chromium/canvaskit.js.symbols" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/chromium/canvaskit.wasm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/skwasm.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/skwasm.js.symbols" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/skwasm.wasm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/skwasm_heavy.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/skwasm_heavy.js.symbols" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/skwasm_heavy.wasm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/webparagraph/canvaskit.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/webparagraph/canvaskit.js.symbols" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/webparagraph/canvaskit.wasm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/wimp.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/wimp.js.symbols" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/canvaskit/wimp.wasm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/favicon.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/flutter.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/flutter_bootstrap.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/flutter_service_worker.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/icons/Icon-192.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/icons/Icon-512.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/icons/Icon-maskable-192.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/icons/Icon-maskable-512.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/main.dart.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/manifest.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/test.dart" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/web/version.json" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/constant/Server_Database.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/constant/Server_Database.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/state management/getx/admin/admin_home_getx.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/state management/getx/admin/admin_home_getx.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/state management/getx/communication/message_screen_getx.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/state management/getx/communication/message_screen_getx.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/state management/getx/communication/video_call_getx.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/state management/getx/communication/video_call_getx.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/web/admin/Admin_Home_Screenn.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/admin/Admin_Home_Screenn.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/state management/getx/authentication/login_getx.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/state management/getx/authentication/login_getx.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/state management/getx/profile/provider/update_status.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/state management/getx/profile/provider/update_status.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/test.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/admin/add_del_advertisement_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/admin/add_del_advertisement_screen.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/web/bookings/ProviderBookingInfoDetailsScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/bookings/ProviderBookingInfoDetailsScreen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/bookings/ProviderBookings.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/bookings/ProviderBookings.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/web/bookings/UserBookingInfoDetailsScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/bookings/UserBookingInfoDetailsScreen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/web/common method/Commmon_Method.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/common method/Commmon_Method.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/web/communi_services/services.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/communi_services/services.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/web/communication/chat/chat_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/communication/chat/chat_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/web/communication/chat/mwssage_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/communication/chat/mwssage_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/bookings/UserBookings.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/bookings/UserBookings.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/web/header/Header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/header/Header.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/web/home/Home_Screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/home/Home_Screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/profile/provider/Provider_Profile.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/profile/provider/Provider_Profile.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/profile/user/User_Profile.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/profile/user/User_Profile.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/services/services.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/services/services.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -296,11 +209,11 @@
       <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\assets\images\payment" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\lib\state management\getx\home" />
       <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\lib\state management\getx\footer" />
       <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\lib\web\common widget\design" />
       <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\lib\web\admin" />
       <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\lib\web\common widget\location" />
-      <recent name="E:\workplace\programming\01 practice\Service app\Frontend\app\lib\state management\getx\profile\provider_user" />
     </key>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />

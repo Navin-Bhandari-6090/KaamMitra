@@ -210,7 +210,7 @@ class _ServicesScreenState extends State<ServicesScreen>
                             children: [
                               Header(
                                 UserLogin: true,
-                                User_JwtToken: widget.User_JwtToken,
+                                User_JwtToken: widget.User_JwtToken, User_Email: widget.User_Email,
                               ),
                               Center(
                                 child: ConstrainedBox(

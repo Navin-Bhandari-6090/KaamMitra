@@ -331,7 +331,7 @@ class _UserProfileState extends State<UserProfile>
                             children: [
                               Header(
                                 UserLogin: widget.UserLogin,
-                                User_JwtToken: widget.User_JwtToken,
+                                User_JwtToken: widget.User_JwtToken, User_Email: widget.User_Email,
                               ),
                               Center(
                                 child: ConstrainedBox(

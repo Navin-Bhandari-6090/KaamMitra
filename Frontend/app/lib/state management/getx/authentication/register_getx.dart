@@ -318,7 +318,7 @@ class RegisterController extends GetxController
         print('Account created successfully');
 
         return 1;
-      } else if (response.statusCode == 400) {
+      } else if (response.statusCode == 528) {
         _toast.Toastmsg('Invalid role.');
         print('Account created fail. Invalid role.');
         return 2;
@@ -326,9 +326,9 @@ class RegisterController extends GetxController
         _toast.Toastmsg('You have been blocked by the system.');
         print('You have been blocked by the system.');
         return 2;
-      } else if (response.statusCode == 501) {
-        _toast.Toastmsg( 'Provided data are not in correct format.');
-        print('Account created fail. Provided data are not in correct format.');
+      } else if (response.statusCode == 526) {
+        _toast.Toastmsg( '.');
+        print('Account created fail.Password must be between 8 and 72 characters.');
         return 4;
       } else if (response.statusCode == 502) {
         _toast.Toastmsg(

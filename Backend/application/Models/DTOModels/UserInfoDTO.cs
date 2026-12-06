@@ -6,6 +6,7 @@ namespace application.Models.DTOModels
     public class UserInfoDTO
     {
 
+        [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int UserNumber { get; set; }
 

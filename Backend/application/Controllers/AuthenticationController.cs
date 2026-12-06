@@ -78,13 +78,11 @@ namespace application.Controllers
                     return StatusCode(501, "The provided data is not in correct format.");
 
                 if (string.IsNullOrWhiteSpace(obj.Password) || obj.Password.Length < 8 || obj.Password.Length > 72)
-                    return StatusCode(501, "Password must be between 8 and 72 characters.");
+                    return StatusCode(526, "Password must be between 8 and 72 characters.");
 
                 var email = (obj.Email ?? "").Trim().ToLower();
 
-                if (string.IsNullOrEmpty(email))
-                    return StatusCode(501, "The provided data is not in correct format.");
-
+      
                 // Emails listed in configuration become admin; everyone else picks from the whitelist
                 var adminEmails = (configuration.GetSection("Seed:AdminEmails").Get<string[]>() ?? Array.Empty<string>())
                     .Select(e => e.Trim().ToLower());
@@ -99,7 +97,7 @@ namespace application.Controllers
                 {
                     var requestedRole = obj.Role?.Trim().ToLower();
                     if (requestedRole == null || !SelfSignupRoles.Contains(requestedRole))
-                        return BadRequest("Invalid role.");
+                        return StatusCode(528,"Invalid role.");
                     role = requestedRole;
                 }
 
@@ -139,7 +137,7 @@ namespace application.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Signup failed");
+          
                 return StatusCode(500, "Something went wrong. Please try again.");
             }
         }

@@ -220,7 +220,7 @@ class RegisterController extends GetxController
         print('Address is required');
         return 3;
       }
-      if (!email.contains('@') || !email.contains('.com')) {
+      if (!email.contains('@') || !email.contains('.com') ) {
         _toast.Toastmsg('Enter a valid email address');
         print('Enter a valid email address');
         return 4;

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:velocity_x/velocity_x.dart';
 
 import '../../constant/variable.dart';
 import '../../models/BookingInfoModel.dart';
@@ -862,13 +863,13 @@ class _ProviderbookinginfodetailsscreenState
             final bool two = box.maxWidth >= 420;
             final fileBtn = _GradientButton(
               outlined: true,
-              label: "View file",
+              label: "View file(${b.bookingFile.isEmptyOrNull ?"Not present":"Present"})",
               icon: Icons.attach_file_rounded,
               onTap: () => _openFile(b),
             );
             final videoBtn = _GradientButton(
               outlined: true,
-              label: "View video",
+              label: "View video(${b.bookingVideo.isEmptyOrNull ?"Not present":"Present"})",
               icon: Icons.play_circle_outline_rounded,
               onTap: () => _openVideo(b),
             );

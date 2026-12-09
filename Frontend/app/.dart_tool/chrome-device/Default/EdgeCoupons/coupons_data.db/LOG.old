@@ -1,15 +1,18 @@
-2026/12/05-19:13:02.165 a3e4 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.b1bc0fbe\flutter_tools_chrome_device.a5140c9c\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/12/05-19:13:02.166 a3e4 Recovering log #4
-2026/12/05-19:13:02.166 a3e4 Level-0 table #7: started
-2026/12/05-19:13:02.174 a3e4 Level-0 table #7: 264 bytes OK
-2026/12/05-19:13:02.174 a3e4 Recovering log #7
-2026/12/05-19:13:02.174 a3e4 Level-0 table #8: started
-2026/12/05-19:13:02.273 a3e4 Level-0 table #8: 243 bytes OK
-2026/12/05-19:13:02.273 a3e4 Recovering log #8
-2026/12/05-19:13:02.274 a3e4 Reusing old log C:\Users\rupak\AppData\Local\Temp\flutter_tools.b1bc0fbe\flutter_tools_chrome_device.a5140c9c\Default\EdgeCoupons/coupons_data.db/000008.log 
-2026/12/05-19:13:02.349 a3e4 Delete type=0 #4
-2026/12/05-19:13:02.532 a3e4 Delete type=0 #7
-2026/12/05-19:13:02.595 a3e4 Delete type=2 #9
-2026/12/05-19:13:24.037 82e4 Level-0 table #10: started
-2026/12/05-19:13:24.043 82e4 Level-0 table #10: 683444 bytes OK
-2026/12/05-19:13:24.047 82e4 Delete type=0 #8
+2026/12/05-23:23:37.735 7154 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/05-23:23:37.738 7154 Recovering log #9
+2026/12/05-23:23:37.739 7154 Reusing old log C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default\EdgeCoupons/coupons_data.db/000009.log 
+2026/12/05-23:23:37.740 7154 Delete type=0 #4
+2026/12/05-23:23:37.740 7154 Delete type=0 #7
+2026/12/05-23:23:37.740 7154 Delete type=0 #8
+2026/12/05-23:23:37.741 7154 Delete type=2 #9
+2026/12/05-23:28:10.456 8c6c Level-0 table #13: started
+2026/12/05-23:28:10.463 8c6c Level-0 table #13: 683444 bytes OK
+2026/12/05-23:28:10.466 8c6c Delete type=0 #9
+2026/12/05-23:28:10.468 3c18 Compacting 4@0 + 0@1 files
+2026/12/05-23:28:10.474 3c18 Generated table #14@0: 4 keys, 683351 bytes
+2026/12/05-23:28:10.474 3c18 Compacted 4@0 + 0@1 files => 683351 bytes
+2026/12/05-23:28:10.476 3c18 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/05-23:28:10.477 3c18 Delete type=2 #7
+2026/12/05-23:28:10.477 3c18 Delete type=2 #8
+2026/12/05-23:28:10.477 3c18 Delete type=2 #10
+2026/12/05-23:28:10.477 3c18 Delete type=2 #13

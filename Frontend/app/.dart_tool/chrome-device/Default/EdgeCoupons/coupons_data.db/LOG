@@ -1,18 +1,14 @@
-2026/12/05-23:23:37.735 7154 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/12/05-23:23:37.738 7154 Recovering log #9
-2026/12/05-23:23:37.739 7154 Reusing old log C:\Users\rupak\AppData\Local\Temp\flutter_tools.280c8a30\flutter_tools_chrome_device.2739ef68\Default\EdgeCoupons/coupons_data.db/000009.log 
-2026/12/05-23:23:37.740 7154 Delete type=0 #4
-2026/12/05-23:23:37.740 7154 Delete type=0 #7
-2026/12/05-23:23:37.740 7154 Delete type=0 #8
-2026/12/05-23:23:37.741 7154 Delete type=2 #9
-2026/12/05-23:28:10.456 8c6c Level-0 table #13: started
-2026/12/05-23:28:10.463 8c6c Level-0 table #13: 683444 bytes OK
-2026/12/05-23:28:10.466 8c6c Delete type=0 #9
-2026/12/05-23:28:10.468 3c18 Compacting 4@0 + 0@1 files
-2026/12/05-23:28:10.474 3c18 Generated table #14@0: 4 keys, 683351 bytes
-2026/12/05-23:28:10.474 3c18 Compacted 4@0 + 0@1 files => 683351 bytes
-2026/12/05-23:28:10.476 3c18 compacted to: files[ 0 1 1 0 0 0 0 ]
-2026/12/05-23:28:10.477 3c18 Delete type=2 #7
-2026/12/05-23:28:10.477 3c18 Delete type=2 #8
-2026/12/05-23:28:10.477 3c18 Delete type=2 #10
-2026/12/05-23:28:10.477 3c18 Delete type=2 #13
+2026/12/09-21:50:39.239 60b0 Reusing MANIFEST C:\Users\rupak\AppData\Local\Temp\flutter_tools.5d536b3b\flutter_tools_chrome_device.9e66e5f8\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/09-21:50:39.241 60b0 Recovering log #12
+2026/12/09-21:50:39.243 60b0 Reusing old log C:\Users\rupak\AppData\Local\Temp\flutter_tools.5d536b3b\flutter_tools_chrome_device.9e66e5f8\Default\EdgeCoupons/coupons_data.db/000012.log 
+2026/12/09-21:50:39.247 60b0 Delete type=0 #4
+2026/12/09-21:50:39.247 60b0 Delete type=2 #7
+2026/12/09-21:50:39.248 60b0 Delete type=0 #7
+2026/12/09-21:50:39.248 60b0 Delete type=2 #8
+2026/12/09-21:50:39.248 60b0 Delete type=0 #8
+2026/12/09-21:50:39.248 60b0 Delete type=2 #9
+2026/12/09-21:50:39.248 60b0 Delete type=0 #9
+2026/12/09-21:50:39.252 60b0 Delete type=2 #10
+2026/12/09-22:03:59.717 44a8 Level-0 table #17: started
+2026/12/09-22:03:59.720 44a8 Level-0 table #17: 683444 bytes OK
+2026/12/09-22:03:59.722 44a8 Delete type=0 #12

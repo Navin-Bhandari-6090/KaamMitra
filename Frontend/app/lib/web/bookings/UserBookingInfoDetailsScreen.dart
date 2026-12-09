@@ -619,13 +619,13 @@ class _UserbookinginfodetailsscreenState
         LayoutBuilder(builder: (context, box) {
           final fileBtn = _GradientButton(
             outlined: true,
-            label: "View file",
+            label: "View file(${b.bookingFile.isEmptyOrNull ? "Not present":"Present"})",
             icon: Icons.attach_file_rounded,
             onTap: () => _openFile(b),
           );
           final videoBtn = _GradientButton(
             outlined: true,
-            label: "View video",
+            label: "View video(${b.bookingVideo.isEmptyOrNull ? "Not present":"Present"})",
             icon: Icons.play_circle_outline_rounded,
             onTap: () => _openVideo(b),
           );

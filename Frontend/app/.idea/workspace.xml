@@ -10,12 +10,30 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ea0711fc-b2a5-4c06-9de5-88ca3a11a0f6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.futdcache.v2" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.futdcache.v2" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.suo" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/.suo" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.backup.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.backup.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/.vs/application/v18/DocumentLayout.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.exe" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/bin/Debug/net8.0/application.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/apphost.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/application.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/ref/application.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/ref/application.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/refint/application.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/refint/application.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/rjsmrazor.dswa.cache.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Backend/application/obj/Debug/net8.0/rjsmrazor.dswa.cache.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/b0e3459dbdb54a0ed3007838b5a6bfb1.cache.dill.track.dill" beforeDir="false" afterPath="$PROJECT_DIR$/build/b0e3459dbdb54a0ed3007838b5a6bfb1.cache.dill.track.dill" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/web" beforeDir="false" afterPath="$PROJECT_DIR$/build/web" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/constant/Server_Database.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/constant/Server_Database.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/state management/getx/authentication/register_getx.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/state management/getx/authentication/register_getx.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/bookings/ProviderBookingInfoDetailsScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/bookings/ProviderBookingInfoDetailsScreen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/web/bookings/UserBookingInfoDetailsScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/web/bookings/UserBookingInfoDetailsScreen.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

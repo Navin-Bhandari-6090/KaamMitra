@@ -28,10 +28,10 @@ class LoginColors {
   static const border = Color(0xFF234232);
 }
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatefulWidget
+{
   final String User_JwtToken;
   const LoginScreen({super.key, required this.User_JwtToken});
-
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }

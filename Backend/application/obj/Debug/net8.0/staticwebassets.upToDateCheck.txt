@@ -47,3 +47,13 @@ wwwroot\uploads\advertisements\photos\f5d2cccb-833f-446a-89c9-22e084b1cd96.jpg
 wwwroot\uploads\advertisements\videos\ae8637d6-cd94-429e-9b60-2f7df7e02a03.mp4
 wwwroot\uploads\advertisements\photos\90eb864b-c022-44cf-aca3-89effae830e4.png
 wwwroot\uploads\advertisements\videos\88a61090-5f21-4986-8dd6-d79d40288bdf.mp4
+wwwroot\uploads\provider-task-complete-payment\domestic\a7f2c46f200c472fade88e8c53391ddc.png
+wwwroot\uploads\provider-task-complete-payment\domestic\0fa00acbd8e04c4a8dbbfcb491578b82.jpg
+wwwroot\uploads\provider-task-complete-payment\domestic\7448dc6b38194503a562cd7c80ba23c3.jpg
+wwwroot\uploads\booking\file\1fe562a783fa426c92ea740bc3f1d2d5.pdf
+wwwroot\uploads\booking\video\ca3583f2005d4f08b661288eb130a191.mp4
+wwwroot\uploads\media\files\f49c84a89c324d86b8118295e9de07d6.pdf
+wwwroot\uploads\media\photos\803560f52f4c49459b536eb0f54ceda4.jpg
+wwwroot\uploads\media\videos\46a0f9b6ca1e422ea577ac0b85c37d33.mp4
+wwwroot\uploads\advertisements\photos\ca4ba4e8-49b8-4b30-89b4-767214535d85.jpg
+wwwroot\uploads\advertisements\videos\cac673b8-f82a-4906-859f-0b3f33123504.mp4

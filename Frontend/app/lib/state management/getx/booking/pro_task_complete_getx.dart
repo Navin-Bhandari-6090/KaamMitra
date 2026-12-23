@@ -630,12 +630,8 @@ class ProTaskCompleteGetx extends GetxController {
 
         // (original had `imageBytes.value==null;` here, a no-op comparison;
         // it is assigned properly now so the preview disappears after upload)
-        change_photo_cont_getx.imageBytes.value = null;
-        change_photo_cont_getx.imageExtension.value = "";
-        change_photo_cont_getx.imagePath.value = "";
 
-
-
+        ClearFilesValues();
         return 1;
       } else if (response.statusCode == 400) {
         Toast.Toastmsg(
@@ -647,7 +643,20 @@ class ProTaskCompleteGetx extends GetxController {
       } else if (response.statusCode == 401) {
         Toast.Toastmsg("Your session is invalid. Please login again.");
         return 6;
-      } else if (response.statusCode == 403) {
+      }
+    else if (response.statusCode == 527) {
+    Toast.Toastmsg("Payment amount invalid.");
+    return 6;
+    }
+      else if (response.statusCode == 528) {
+        Toast.Toastmsg("Amount mismatch");
+        return 6;
+      }
+      else if (response.statusCode == 529) {
+        Toast.Toastmsg("Service not found for this booking.");
+        return 6;
+      }
+      else if (response.statusCode == 403) {
         Toast.Toastmsg("You are not authorized to perform this action.");
         return 7;
       } else if (response.statusCode == 404) {
@@ -684,9 +693,11 @@ class ProTaskCompleteGetx extends GetxController {
     }
   }
 
-  Future<void> GetProviderTaskCompletePayments({
+  Future<void> GetProviderTaskCompletePayments
+      ({
     required String JwtToken,
-  }) async {
+  }) async
+  {
     try {
 
 
@@ -709,7 +720,8 @@ class ProTaskCompleteGetx extends GetxController {
         if (responseData is List) {
           final List<ProTaskCompPayInfoModel> parsed = [];
           for (var item in responseData) {
-            if (item is Map<String, dynamic>) {
+            if (item is Map<String, dynamic>)
+            {
               parsed.add(ProTaskCompPayInfoModel.fromJson(item));
             }
           }
@@ -749,4 +761,18 @@ class ProTaskCompleteGetx extends GetxController {
       return;
     }
   }
+
+  /// KaamMitra verification: true = verified, false = not verified,
+  /// null = data not available.
+  bool? paymentStatusOf(ProTaskCompPayInfoModel m) {
+    try {
+      return m.status;
+    } catch (_) {
+      return null;
+    }
+  }
+
+
+
+
 }

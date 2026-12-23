@@ -25,7 +25,9 @@ namespace application.Models
         [Required]
         public string PaymentPhoto { get; set; }
 
-   
+        public bool? Status { get; set; }
+
+
 
     }
 }

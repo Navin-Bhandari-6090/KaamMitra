@@ -45,7 +45,7 @@ class BookProTaskCompGetx extends GetxController {
       bookingSearchCont.dispose();
       paymentSearchCont.dispose();
     } catch (obj) {
-      print(obj.toString());
+     return;
     }
     super.onClose();
   }
@@ -55,7 +55,8 @@ class BookProTaskCompGetx extends GetxController {
       isLoading.value = true;
       await GetAllTaskCompletePayments(JwtToken: _jwt);
     } catch (obj) {
-      print(obj.toString());
+      return;
+
     } finally {
       if (!isClosed) isLoading.value = false;
     }
@@ -84,7 +85,6 @@ class BookProTaskCompGetx extends GetxController {
     try {
       return _uniqueBookings.length;
     } catch (obj) {
-      print(obj.toString());
       return 0;
     }
   }
@@ -100,7 +100,6 @@ class BookProTaskCompGetx extends GetxController {
         return _s(b?.bookId).contains(q) || _s(b?.userNumber).contains(q);
       }).toList();
     } catch (obj) {
-      print(obj.toString());
       return <AdminTaskCompletePaymentModel>[];
     }
   }
@@ -120,7 +119,6 @@ class BookProTaskCompGetx extends GetxController {
         return _s(p?.taskCompletePaymentId).contains(q) || bid.contains(q);
       }).toList();
     } catch (obj) {
-      print(obj.toString());
       return <AdminTaskCompletePaymentModel>[];
     }
   }
@@ -139,8 +137,98 @@ class BookProTaskCompGetx extends GetxController {
       path.trim().startsWith("/") ? path.trim() : "/${path.trim()}";
       return "$baseUrl$p";
     } catch (obj) {
-      print(obj.toString());
       return "";
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // VERIFICATION STATUS (KaamMitra verification)
+  // true = verified, false = not verified, null = data not available
+  // ---------------------------------------------------------------------------
+  bool? paymentStatusOf(AdminTaskCompletePaymentModel m) {
+    try {
+      return m.paymentInfo?.status;
+    } catch (obj) {
+      print(obj.toString());
+      return null;
+    }
+  }
+
+  /// Runs after the user confirms. On success it reloads the list from the
+  /// API, so the card shows the latest verification status.
+  Future<void> changeVerificationAction({
+    required BuildContext context,
+    required num paymentId,
+    required num bookId,
+  }) async {
+    if (busyKey.value.isNotEmpty) return;
+    busyKey.value = 'ver_${paymentId.toInt()}';
+    try {
+      final int r = await UpdateTaskCompletePaymentStatus(
+        context: context,
+        jwtToken: _jwt,
+        TaskCompletePaymentId: paymentId.toInt(),
+        BookId: bookId.toInt(),
+      );
+      if (r == 1) {
+        await GetAllTaskCompletePayments(JwtToken: _jwt);
+      }
+    } catch (obj) {
+      print(obj.toString());
+    } finally {
+      busyKey.value = '';
+    }
+  }
+
+  Future<int> UpdateTaskCompletePaymentStatus({
+    required BuildContext context,
+    required String jwtToken,
+    required int TaskCompletePaymentId,
+    required int BookId,
+  }) async {
+    try {
+      final response = await http.put(
+        Uri.parse(
+          '${Backend_Server_Url}api/Admin/updatetaskcompletepaymentstatus',
+        ),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $jwtToken',
+        },
+        body: jsonEncode({
+          'TaskCompletePaymentId': TaskCompletePaymentId,
+          'BookId': BookId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        Toast.Toastmsg('Verification status changed.');
+        return 1;
+      } else if (response.statusCode == 504) {
+        Toast.Toastmsg('Invalid data format.');
+        return 2;
+      } else if (response.statusCode == 401 ||
+          response.statusCode == 403) {
+        Toast.Toastmsg("Your session has expired. Please login again.");
+        await Logout(context: context);
+        return 3;
+      } else if (response.statusCode == 507) {
+        Toast.Toastmsg('Payment information not found.');
+        return 4;
+      } else if (response.statusCode == 506) {
+        Toast.Toastmsg("Your session has expired. Please login again.");
+        await Logout(context: context);
+        return 3;
+      } else if (response.statusCode == 500) {
+        Toast.Toastmsg('Server error. Please try again later.');
+        return 0;
+      } else {
+        Toast.Toastmsg('Something went wrong. Please try again.');
+        return 0;
+      }
+    } catch (e) {
+      Toast.Toastmsg('Unable to connect to the server.');
+      return 0;
     }
   }
 
@@ -174,8 +262,7 @@ class BookProTaskCompGetx extends GetxController {
     }
   }
 
-  Future<void> changeProTaskComplete(
-      {
+  Future<void> changeProTaskComplete({
     required BuildContext context,
     required num providerNumber,
     required num bookId,
@@ -183,20 +270,15 @@ class BookProTaskCompGetx extends GetxController {
     if (busyKey.value.isNotEmpty) return;
     busyKey.value = 'pro_${bookId.toInt()}';
     try {
-
       final int ProviderNumberValue = providerNumber.toInt();
       final int BookIdValue = bookId.toInt();
 
-      final RequestTaskResult = await ProRequestTaskComplete(
-        BookId: BookIdValue,
-      );
-
-      print("Request for task complete result = ${RequestTaskResult}");
+      await ProRequestTaskComplete(BookId: BookIdValue);
 
       await AddNotifications(
         ReceiverNumber: ProviderNumberValue,
         Message:
-        "KaamMitra have change provider task complete status for the booking id = ${BookIdValue}.",
+        "KaamMitra have change provider task complete status for the booking id = $BookIdValue.",
         Current_User_JwtToken: _jwt,
         context: context,
       );
@@ -208,7 +290,6 @@ class BookProTaskCompGetx extends GetxController {
         context: context,
       );
 
-      print("notification add success");
 
       await GetAllTaskCompletePayments(JwtToken: _jwt);
     } catch (e) {
@@ -262,7 +343,7 @@ class BookProTaskCompGetx extends GetxController {
       );
 
       if (response.statusCode == 200) {
-        print("========== DELETE BOOKING SUCCESS ==========");
+
         Toast.Toastmsg("Booking information deleted successfully.");
         return 1;
       } else if (response.statusCode == 400) {
@@ -293,13 +374,12 @@ class BookProTaskCompGetx extends GetxController {
         Toast.Toastmsg("Server error occurred while deleting booking.");
         return 0;
       } else {
-        print("Delete Booking Unexpected Status: ${response.statusCode}");
+
         Toast.Toastmsg(
             "Unable to delete booking. Status: ${response.statusCode}");
         return 0;
       }
-    } catch (e, stackTrace) {
-      print("========== DELETE BOOKING EXCEPTION ==========");
+    } catch (e) {
       Toast.Toastmsg("An error occurred while deleting booking information.");
       return 0;
     }
@@ -328,7 +408,6 @@ class BookProTaskCompGetx extends GetxController {
       );
 
       if (response.statusCode == 200) {
-        print("========== DELETE TASK COMPLETE PAYMENT SUCCESS ==========");
         Toast.Toastmsg("Task complete payment deleted successfully.");
         return 1;
       } else if (response.statusCode == 400) {
@@ -364,7 +443,7 @@ class BookProTaskCompGetx extends GetxController {
             "Unable to delete payment. Status: ${response.statusCode}");
         return 0;
       }
-    } catch (e, stackTrace) {
+    } catch (e) {
       Toast.Toastmsg(
           "An error occurred while deleting task complete payment.");
       return 0;
@@ -405,18 +484,18 @@ class BookProTaskCompGetx extends GetxController {
                 fresh.add(AdminTaskCompletePaymentModel.fromJson(item));
               } else {
                 failed++;
-                print("Skipped non-map item: $item");
+
               }
             } catch (e) {
               // Do NOT hide parse problems: this tells you exactly which
               // row/field breaks fromJson.
               failed++;
-              print("PARSE FAILED for item: $e\n$item");
-              continue;
+
             }
           }
 
-          print("Received ${responseData.length} items, parsed ${fresh.length}, failed $failed");
+          print(
+              "Received ${responseData.length} items, parsed ${fresh.length}, failed $failed");
 
           adminTaskCompletePaymentList.assignAll(fresh);
 
@@ -468,7 +547,6 @@ class BookProTaskCompGetx extends GetxController {
             response.body.isNotEmpty ? response.body : "Something went wrong.");
       }
     } catch (e, stackTrace) {
-      print("GetAllTaskCompletePayments exception: $e\n$stackTrace");
       adminTaskCompletePaymentList.clear();
       Toast.Toastmsg(
           "An error occurred while getting task complete payment information.");
@@ -491,7 +569,6 @@ class BookProTaskCompGetx extends GetxController {
         body: json.encode(userData),
       );
       if (response.statusCode == 200) {
-        print("Update provider task complete status info success");
         Toast.Toastmsg("Update provider task complete status success.");
         return 1;
       } else if (response.statusCode == 500) {
@@ -516,15 +593,11 @@ class BookProTaskCompGetx extends GetxController {
             "Invalid provider task complete data format.Please provide data in correct format.");
         return 5;
       } else {
-        print("Other status code.Error.");
-        print("Status code = ${response.statusCode}");
         Toast.Toastmsg(
             "Update provider task complete status  fail.Try again.Server error.");
         return 6;
       }
     } catch (Obj) {
-      print("Exception caught while Updating provider task completestatus .");
-      print(Obj.toString());
       Toast.Toastmsg(
           "Update provider task complete status  fail.Try again.Server error.");
       return 7;

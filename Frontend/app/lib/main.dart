@@ -18,12 +18,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
   // DevicePreview.enable();
-  // await Hive.initFlutter();
-  // await Clear_User_Data();
-  // await Random_token_Clear();
-  // print("mainLogout Success");
  int UserData=await CheckUserJwtToken();
-  print("User data get result = ${UserData}");
+
  if(UserData==1)
  {
    final box = await Hive.openBox('User_Data');
@@ -34,12 +30,9 @@ void main() async {
 
    int AllUserVerify=await AllUserJwtVerify(Jwt_Token:Jwt_Token!);
 
-   print("all user jwt verify result = ${AllUserVerify}");
+
    if(AllUserVerify==1)
    {
-     print("Verified token");
-     print(Jwt_Token);
-     print(User_Number);
      runApp
        (
 
@@ -59,14 +52,10 @@ void main() async {
    }
    else
    {
-     print("Random token generate start");
      await GenerateRandomToken();
      int Result = await CheckRandomJwtToken();
-     print("Random token result = ${Result}");
      final box = await Hive.openBox('Random_Token');
      String? Jwt_Token = box.get('random_token');
-     print("Random token");
-     print(Jwt_Token);
      runApp(
 
        // DevicePreview
@@ -86,14 +75,13 @@ void main() async {
  }
  else
  {
-   print("Random token generate start");
+
    await GenerateRandomToken();
    int Result = await CheckRandomJwtToken();
-   print("Random token result = ${Result}");
+
      final box = await Hive.openBox('Random_Token');
      String? Jwt_Token = box.get('random_token');
-   print("Random token");
-   print(Jwt_Token);
+
      runApp
        (
 
@@ -138,12 +126,19 @@ class MyApp extends StatelessWidget
   Widget build(BuildContext context)
   {
 
+    print("jwt token");
+    print(User_JwtToken);
+    print("user type");
+    print(User_Role);
+
+
     Widget HomeScreen;
     if(Result==1 && UserLogin==false)
     {
       HomeScreen=HomeScreenUi(UserLogin: false, User_JwtToken:User_JwtToken, User_Email: User_Email,);
     }
     else if(Result==1 && UserLogin==true && User_Role=="admin"){
+
       HomeScreen=AdminHomeScreen(User_Role: User_Role, User_JwtToken:User_JwtToken, User_Email:User_Email, User_Number: User_Number,);
     }
     else if(Result==1 && UserLogin==true && User_Role=="user"){

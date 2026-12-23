@@ -363,7 +363,8 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 {
                  
                     Distance = obj.Distance,
-                    ServiceName = obj.ServiceName,
+                    ServiceName = obj.ServiceName.Trim().ToLower(),
+                    ServiceId=obj.ServiceId,
 
                     ProviderNumber = Provider.UserNumber,
                     ProviderApprovalStatus = false,

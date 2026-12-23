@@ -372,6 +372,9 @@ namespace application.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool?>("Status")
+                        .HasColumnType("boolean");
+
                     b.HasKey("TaskCompletePaymentId");
 
                     b.ToTable("ProTaskCompletePaymentInfos");

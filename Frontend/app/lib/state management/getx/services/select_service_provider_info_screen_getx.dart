@@ -218,11 +218,13 @@ class SelectServiceProviderInfoScreenGetx extends GetxController {
     required num providerNumber,
     required double distance,
     required String description,
+    required int User_Number
   }) async {
     if (isBooking.value) return;
     isBooking.value = true;
 
-    try {
+    try
+    {
       final int result = await _postBooking(
         jwtToken: jwtToken,
         distance: distance,
@@ -240,7 +242,7 @@ class SelectServiceProviderInfoScreenGetx extends GetxController {
       await AddNotifications(
         ReceiverNumber: providerNumber,
         Message:
-        "You have been booked by $userEmail for ${valueOrNA(serviceName)}.",
+        "You have been booked by user which ID no is $User_Number for ${valueOrNA(serviceName)}.",
         Current_User_JwtToken: jwtToken,
         context: context,
       );
@@ -251,7 +253,10 @@ class SelectServiceProviderInfoScreenGetx extends GetxController {
         Current_User_JwtToken: jwtToken,
         context: context,
       );
-    } catch (e) {
+
+
+    } catch (e)
+    {
       // debugPrint("bookService failed: $e");
     } finally {
       isBooking.value = false;

@@ -476,6 +476,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "application.Controllers.AdminController",
+    "Method": "UpdateTaskCompletePaymentStatus",
+    "RelativePath": "api/Admin/updatetaskcompletepaymentstatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "application.Models.DTOModels.ProTaskCompPayUpdStatus",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "application.Controllers.AuthenticationController",
     "Method": "AllUserVerifyToken",
     "RelativePath": "api/Authentication/alluserjwtverify",

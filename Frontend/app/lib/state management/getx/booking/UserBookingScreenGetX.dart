@@ -12,8 +12,8 @@ import '../../../web/common method/Commmon_Method.dart';
 import '../../../web/common method/notification.dart';
 import '../../../web/common widget/toast.dart';
 
-/// UI + data state for UserBookingScreenUser — replaces setState and now also
-/// owns every API call of the booking screen.
+/// UI + data state for UserBookingScreenUser. Owns every API call of the
+/// booking screen.
 class Userbookingscreengetx extends GetxController {
   // ============================================================
   // LOADING / ERROR STATE
@@ -51,7 +51,6 @@ class Userbookingscreengetx extends GetxController {
       bookingInfoList.assignAll(list);
       _applyBookingIdFilter();
     } catch (e) {
-      // print("setBookingInfoList failed: $e");
       bookingInfoList.clear();
       displayedBookings.clear();
     }
@@ -61,7 +60,6 @@ class Userbookingscreengetx extends GetxController {
     try {
       notificationsInfoList.assignAll(list);
     } catch (e) {
-      // print("setNotificationsInfoList failed: $e");
       notificationsInfoList.clear();
     }
   }
@@ -73,7 +71,7 @@ class Userbookingscreengetx extends GetxController {
       notificationsInfoList.clear();
       searchText.value = "";
     } catch (e) {
-      // print("clearAll failed: $e");
+      // ignore
     }
   }
 
@@ -120,7 +118,6 @@ class Userbookingscreengetx extends GetxController {
 
       setLoadError(anyFailed && _rawBookingInfoList.isEmpty);
     } catch (e) {
-      // print("Unexpected error in loadEverything: $e");
       setLoadError(true);
       Toastget().Toastmsg("Couldn't load your bookings. Please try again.");
     } finally {
@@ -129,7 +126,7 @@ class Userbookingscreengetx extends GetxController {
   }
 
   // ============================================================
-  // BOOKING API (logic unchanged; moved from the screen)
+  // BOOKING API (logic unchanged)
   // Returns: 1 success, 2 other status, 3 session end, 4 backend error,
   // 0 exception.
   // ============================================================
@@ -158,11 +155,9 @@ class Userbookingscreengetx extends GetxController {
           ..addAll(
             responseData.map((data) => BookingInfoModel.fromJson(data)),
           );
-        // print("Booking info get success.");
         return 1;
       } else if (response.statusCode == 502) {
         _rawBookingInfoList.clear();
-        // print("Invalid email.");
         await Clear_User_Data();
         await Random_token_Clear();
         if (context.mounted) {
@@ -176,20 +171,16 @@ class Userbookingscreengetx extends GetxController {
         return 3;
       } else if (response.statusCode == 500) {
         _rawBookingInfoList.clear();
-        // print("Exception caught in backend.");
         return 4;
       } else if (response.statusCode == 501) {
         _rawBookingInfoList.clear();
-        // print("Invalid data format.");
         return 4;
       } else {
         _rawBookingInfoList.clear();
-        // print("Booking info get fail. Status code = ${response.statusCode}");
         return 2;
       }
     } catch (e) {
       _rawBookingInfoList.clear();
-      // print("Exception caught while getting booking info: $e");
       return 0;
     }
   }
@@ -212,12 +203,12 @@ class Userbookingscreengetx extends GetxController {
         context: context,
       );
     } catch (e) {
-      // print("Unexpected error updating new-notification status: $e");
+      // ignore
     }
   }
 
   // ============================================================
-  // SEARCH — filter bookings by booking ID OR provider ID as the person types.
+  // SEARCH
   // ============================================================
 
   RxString searchText = "".obs;
@@ -230,31 +221,74 @@ class Userbookingscreengetx extends GetxController {
       searchText.value = value;
       _applyBookingIdFilter();
     } catch (e) {
-      // print("changeSearchText failed: $e");
+      // ignore
     }
   }
 
+  // ============================================================
+  // SORT + DATE FILTER
+  // ============================================================
+
+  /// true = newest first (default), false = oldest first.
+  RxBool sortNewestFirst = true.obs;
+
+  /// null = all dates. Otherwise only bookings created on this day.
+  final Rxn<DateTime> selectedDate = Rxn<DateTime>();
+
+  void setSortNewestFirst(bool value) {
+    sortNewestFirst.value = value;
+    _applyBookingIdFilter();
+  }
+
+  void setSelectedDate(DateTime? date) {
+    selectedDate.value =
+    date == null ? null : DateTime(date.year, date.month, date.day);
+    _applyBookingIdFilter();
+  }
+
+  DateTime? _bookingLocalDate(BookingInfoModel b) {
+    final String raw = (b.createdAt ?? '').trim();
+    if (raw.isEmpty || raw.toLowerCase() == 'null') return null;
+    return DateTime.tryParse(raw)?.toLocal();
+  }
+
+  bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  /// Single place that applies search, date filter and sort.
   void _applyBookingIdFilter() {
     try {
       final String query = searchText.value.trim().toLowerCase();
+      final DateTime? day = selectedDate.value;
 
-      if (query.isEmpty) {
-        displayedBookings.assignAll(bookingInfoList);
-        return;
-      }
-
-      final List<BookingInfoModel> filtered = bookingInfoList.where((b) {
-        final String bookIdStr =
-        b.bookId != null ? b.bookId.toString().toLowerCase() : "";
-        final String providerIdStr = b.providerNumber != null
-            ? b.providerNumber.toString().toLowerCase()
-            : "";
-        return bookIdStr.contains(query) || providerIdStr.contains(query);
+      final List<BookingInfoModel> result = bookingInfoList.where((b) {
+        if (query.isNotEmpty) {
+          final String bookIdStr = b.bookId?.toString().toLowerCase() ?? "";
+          final String providerIdStr =
+              b.providerNumber?.toString().toLowerCase() ?? "";
+          if (!bookIdStr.contains(query) && !providerIdStr.contains(query)) {
+            return false;
+          }
+        }
+        if (day != null) {
+          final DateTime? d = _bookingLocalDate(b);
+          if (d == null || !_sameDay(d, day)) return false;
+        }
+        return true;
       }).toList();
 
-      displayedBookings.assignAll(filtered);
+      result.sort((a, b) {
+        final DateTime? da = _bookingLocalDate(a);
+        final DateTime? db = _bookingLocalDate(b);
+        // Bookings without a valid date always go to the end.
+        if (da == null && db == null) return 0;
+        if (da == null) return 1;
+        if (db == null) return -1;
+        return sortNewestFirst.value ? db.compareTo(da) : da.compareTo(db);
+      });
+
+      displayedBookings.assignAll(result);
     } catch (e) {
-      // print("_applyBookingIdFilter failed: $e");
       displayedBookings.assignAll(bookingInfoList);
     }
   }

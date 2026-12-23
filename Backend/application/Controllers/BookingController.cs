@@ -100,7 +100,7 @@ namespace application.Controllers
                         continue;
                     }
 
-                    var ServiceData = await Database.ServiceInfos.FirstOrDefaultAsync(x=>x.ServiceName==Booking.ServiceName);
+                    var ServiceData = await Database.ServiceInfos.FirstOrDefaultAsync(x=>x.ServiceName.Trim().ToLower()==Booking.ServiceName.Trim().ToLower());
 
                     if (ServiceData==null)
                     {
@@ -271,7 +271,7 @@ namespace application.Controllers
                     }
 
 
-                    var ServiceData = await Database.ServiceInfos.FirstOrDefaultAsync(x => x.ServiceName == Booking.ServiceName);
+                    var ServiceData = await Database.ServiceInfos.FirstOrDefaultAsync(x => x.ServiceName.Trim().ToLower() == Booking.ServiceName.Trim().ToLower());
 
                     if (ServiceData == null)
                     {
@@ -1775,7 +1775,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                     double.IsInfinity(obj.PaymentAmount) ||
                     obj.PaymentAmount < 0)
                 {
-                    return StatusCode(404, "User not found.");
+                    return StatusCode(527, "Payment amount must be valid.");
                 }
 
                 // =========================================================
@@ -1873,12 +1873,12 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
                 var service = await Database.ServiceInfos
                     .FirstOrDefaultAsync(x =>
-                        x.ServiceId == booking.ServiceId);
+                        x.ServiceName.Trim().ToLower() == booking.ServiceName.Trim().ToLower());
 
                 if (service == null)
                 {
                     return StatusCode(
-                        404,
+                        529,
                         "Service not found for this booking.");
                 }
 
@@ -1924,14 +1924,14 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 // =========================================================
 
                 if (Math.Abs(
-                        obj.PaymentAmount - calculatedPaymentAmount) > 0.001)
+                        obj.PaymentAmount - calculatedPaymentAmount) > 1)
                 {
                     Console.WriteLine(
                         $"PAYMENT AMOUNT MISMATCH! Provider: {currentProviderNumber}, " +
                         $"Booking: {obj.BookId}, Submitted: {obj.PaymentAmount}, " +
                         $"Expected: {calculatedPaymentAmount}");
 
-                    return StatusCode(404, "User not found.");
+                    return StatusCode(528, "Amount mismatch.");
                 }
 
                 // Always save the backend-calculated amount.
@@ -2023,18 +2023,17 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (existingPayment != null)
                 {
                     oldRelativePath = existingPayment.PaymentPhoto;
-
                     existingPayment.PaymentAmount = finalPaymentAmount;
                     existingPayment.PaymentDate = DateTime.UtcNow;
                     existingPayment.PaymentMethod = paymentMethod;
                     existingPayment.PaymentPhoto = newRelativePath;
-
+                    existingPayment.Status = existingPayment.Status;
                     await Database.SaveChangesAsync();
 
                     databaseSaved = true;
 
-                    Console.WriteLine(
-                        "Existing task-complete payment updated.");
+                    //Console.WriteLine(
+                    //    "Existing task-complete payment updated.");
                 }
                 else
                 {
@@ -2044,7 +2043,8 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                         PaymentDate = DateTime.UtcNow,
                         BookId = obj.BookId,
                         PaymentMethod = paymentMethod,
-                        PaymentPhoto = newRelativePath
+                        PaymentPhoto = newRelativePath,
+                        Status= false
                     };
 
                     await Database.ProTaskCompletePaymentInfos
@@ -2147,7 +2147,7 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
 
 
-        [Authorize(Policy = "RequireProviderRole")]
+[Authorize(Policy = "RequireProviderRole")]
 [HttpGet]
 [Route("getprovidertaskcompletepayments")]
 public async Task<IActionResult> GetProviderTaskCompletePayments()

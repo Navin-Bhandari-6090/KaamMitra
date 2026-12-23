@@ -829,6 +829,37 @@
         }
       }
     },
+    "/api/Admin/updatetaskcompletepaymentstatus": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProTaskCompPayUpdStatus"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProTaskCompPayUpdStatus"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProTaskCompPayUpdStatus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Authentication/signin": {
       "post": {
         "tags": [
@@ -3899,6 +3930,24 @@
         "type": "object",
         "properties": {
           "taskCompletePaymentId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProTaskCompPayUpdStatus": {
+        "required": [
+          "bookId",
+          "taskCompletePaymentId"
+        ],
+        "type": "object",
+        "properties": {
+          "taskCompletePaymentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bookId": {
             "type": "integer",
             "format": "int32"
           }

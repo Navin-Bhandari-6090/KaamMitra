@@ -100,7 +100,7 @@ class LoginController extends GetxController
         email: emailCtrl.text.trim().toString(),
         password: passCtrl.text.trim().toString(),
       );
-      print("Login result = $result");
+
     } catch (e) {
       print("Exception in submit: $e");
       Toast.Toastmsg("Login fail.Try again.");
@@ -130,7 +130,6 @@ class LoginController extends GetxController
       );
       if (response.statusCode == 200) {
         Map<String, dynamic> responseData = jsonDecode(response.body);
-        print("login success");
         await handleResponse(responseData);
         Toast.Toastmsg("Login success");
         String token = responseData['token']!;
@@ -163,34 +162,32 @@ class LoginController extends GetxController
         return 1;
       } else if (response.statusCode == 503) {
         Toast.Toastmsg("Invalid password.");
-        print("Invalid password.");
+
         return 3;
       } else if (response.statusCode == 504) {
         Toast.Toastmsg(
             "You have been blocked by community.Please contact customer service.");
-        print("You have been blocked by community.");
+
         return 7;
       } else if (response.statusCode == 501) {
         Toast.Toastmsg("Email don't found.User don't exist.");
-        print("Email don't found.User don't exist.");
+
         return 4;
       } else if (response.statusCode == 502) {
         Toast.Toastmsg("Incorrect format of provided details.");
-        print("Incorrect format of provided details.");
+
         return 5;
       } else if (response.statusCode == 400) {
         Toast.Toastmsg("Incorrect provided details.");
-        print("Incorrect provided details.");
+
         return 6;
       } else {
-        print("Other status code.Error.");
-        print("Status code = ${response.statusCode}");
+
         Toast.Toastmsg("Login fail.Try again.");
         return 2;
       }
     } catch (Obj) {
-      print("Exception caight in login user method in http method.");
-      print(Obj.toString());
+
       Toast.Toastmsg("Login fail.Try again.Server error.");
       return 0;
     }

@@ -28,15 +28,6 @@ Future<void> handleResponse(Map<String, dynamic> responseData) async
   String User_Type = responseData['usertype']!;
   int User_Number = responseData['usernumber']!;
   await Save_User_Data(Jwt_Token: token, User_Email: email, User_Role: User_Type, User_Number: User_Number);
-  print("User data");
-  print("jwt token");
-  print(token);
-  print("Email");
-  print(email);
-  print("user type");
-  print(User_Type);
-  print("user number");
-  print(User_Number);
   return;
 }
 
@@ -50,9 +41,10 @@ Future<void> Save_User_Data({required String Jwt_Token,required String User_Emai
     await box.put('user_email', User_Email);
     await box.put('user_role', User_Role);
     await box.put('user_number', User_Number);
-    print("User credentials saved in hive after login.");
+    return;
+
   } else {
-    print("Error: User data is missing.");
+    return;
   }
 }
 
@@ -64,7 +56,7 @@ Future<void> Clear_User_Data() async {
   await box.delete('user_email');
   await box.delete('user_role');
   await box.delete('user_number');
-  print("User data cleared.");
+
 }
 
 //saving user credentials in hive
@@ -77,10 +69,9 @@ Future<int> CheckUserJwtToken() async
   int? User_Number = box.get('user_number');
   // Ensure that token is not null
   if (Jwt_Token.isNotEmptyAndNotNull && User_Email.isNotEmptyAndNotNull && User_Role.isNotEmptyAndNotNull && User_Number!>=1) {
-    print("User data get from hive.");
+
     return 1;
   } else {
-    print("Error: User data is missing.Check for user login.");
     return 0;
   }
 }
@@ -91,10 +82,10 @@ Future<void> GenerateRandomToken()async{
     Uri.parse(url),
     headers: {"Content-Type": "application/json"},
   );
-  print("Random token generate status code = ${response.statusCode}");
+
   if (response.statusCode == 200) {
     Map<String, dynamic> responseData = jsonDecode(response.body);
-    print("Generate random token success.");
+
     await HandleGenerateRandomToken(responseData);
   } else {
     print("Generate random token failed.");
@@ -104,7 +95,7 @@ Future<void> GenerateRandomToken()async{
 // Method to handle API response and save data if status code is 200
 Future<void> HandleGenerateRandomToken(Map<String, dynamic> responseData) async {
   String token = responseData['token']!;
-  print("random token");
+
   await Handle_Save_User_Data( Jwt_Token:token);
 }
 
@@ -115,9 +106,9 @@ Future<void> Handle_Save_User_Data({required String Jwt_Token}) async {
   if (Jwt_Token.isNotEmptyAndNotNull) {
     // Save user credentials to Hive
     await box.put('random_token', Jwt_Token);
-    print("User random token saved in hive.");
+    return;
   } else {
-    print("Error: User random token is missing.");
+return;
   }
 }
 
@@ -126,7 +117,7 @@ Future<void> Random_token_Clear() async {
   final box = await Hive.openBox('Random_Token');
   // Clear JWT token, username, and password
   await box.delete('random_token');
-  print("Random token cleared.");
+  return;
 }
 
 
@@ -137,10 +128,10 @@ Future<int> CheckRandomJwtToken() async {
   String? Jwt_Token = box.get('random_token');
   // Ensure that token is not null
   if (Jwt_Token.isNotEmptyAndNotNull) {
-    print("User random token get from hive.");
+
     return 1;
   } else {
-    print("Error: User random token is missing.");
+
     return 0;
   }
 }

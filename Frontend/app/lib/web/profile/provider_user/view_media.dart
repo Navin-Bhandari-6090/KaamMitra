@@ -42,6 +42,9 @@ BoxDecoration _glassCard({double radius = 20}) => BoxDecoration(
   ],
 );
 
+// =============================================================================
+// LIST SCREEN
+// =============================================================================
 class ViewMedia extends StatefulWidget {
   final String Current_User_Jwt_Token;
   const ViewMedia({super.key, required this.Current_User_Jwt_Token});
@@ -444,8 +447,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _SearchField extends StatelessWidget
-{
+class _SearchField extends StatelessWidget {
   final ViewMediaGetx c;
   const _SearchField({required this.c});
 
@@ -498,7 +500,7 @@ class _SearchField extends StatelessWidget
 }
 
 // =============================================================================
-// MEDIA CARD — header with delete, description, people, attachments
+// MEDIA CARD
 // =============================================================================
 class _MediaCard extends StatelessWidget {
   final ViewMediaGetx c;
@@ -659,7 +661,8 @@ class _Person extends StatelessWidget {
   final String label;
   final String name;
   final String number;
-  const _Person({required this.label, required this.name, required this.number});
+  const _Person(
+      {required this.label, required this.name, required this.number});
 
   @override
   Widget build(BuildContext context) {
@@ -681,7 +684,9 @@ class _Person extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  color: _C.text, fontSize: 13.5, fontWeight: FontWeight.w700)),
+                  color: _C.text,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           Text(number,
               maxLines: 1,
@@ -722,8 +727,8 @@ class _AttachTile extends StatelessWidget {
                 strokeWidth: 2, color: _C.accent),
           ),
         ),
-        errorBuilder: (ctx, e, st) => Icon(_kindIcon(attachment.kind),
-            color: _C.muted, size: 30),
+        errorBuilder: (ctx, e, st) =>
+            Icon(_kindIcon(attachment.kind), color: _C.muted, size: 30),
       );
     } else {
       preview = Center(
@@ -809,7 +814,8 @@ class _DeleteButton extends StatelessWidget {
                 strokeWidth: 2, color: _C.danger),
           )
               : Icon(Icons.delete_outline_rounded,
-              color: onTap == null ? _C.danger.withOpacity(.4) : _C.danger,
+              color:
+              onTap == null ? _C.danger.withOpacity(.4) : _C.danger,
               size: 21),
         ),
       ),
@@ -818,7 +824,7 @@ class _DeleteButton extends StatelessWidget {
 }
 
 // =============================================================================
-// VIEWER PAGE — photo, video, PDF, with normal and fullscreen modes
+// VIEWER PAGE — photo, video, PDF, other file; normal + fullscreen; download
 // =============================================================================
 class MediaViewerPage extends StatefulWidget {
   final MediaAttachment attachment;
@@ -887,15 +893,35 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
                 ? const SizedBox.shrink()
                 : SafeArea(bottom: false, child: _topBar(context))),
           ),
+          // Download banner (normal mode, below the top bar)
+          Positioned(
+            top: 72,
+            left: 12,
+            right: 12,
+            child: Obx(() => c.isFullscreen.value
+                ? const SizedBox.shrink()
+                : SafeArea(bottom: false, child: _downloadBanner())),
+          ),
+          // Fullscreen controls: exit + download
           Positioned(
             top: 8,
             right: 8,
             child: Obx(() => c.isFullscreen.value
                 ? SafeArea(
-              child: _BorderIconButton(
-                icon: Icons.fullscreen_exit_rounded,
-                tooltip: "Exit full screen",
-                onTap: c.toggleFullscreen,
+              child: Column(
+                children: [
+                  _BorderIconButton(
+                    icon: Icons.fullscreen_exit_rounded,
+                    tooltip: "Exit full screen",
+                    onTap: c.toggleFullscreen,
+                  ),
+                  const SizedBox(height: 8),
+                  _BorderIconButton(
+                    icon: Icons.download_rounded,
+                    tooltip: "Download",
+                    onTap: c.dlBusy ? null : c.requestDownload,
+                  ),
+                ],
               ),
             )
                 : const SizedBox.shrink()),
@@ -942,6 +968,12 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
             ),
           ),
           const SizedBox(width: 8),
+          Obx(() => _BorderIconButton(
+            icon: Icons.download_rounded,
+            tooltip: "Download",
+            onTap: c.dlBusy ? null : c.requestDownload,
+          )),
+          const SizedBox(width: 8),
           _BorderIconButton(
             icon: Icons.fullscreen_rounded,
             tooltip: "Full screen",
@@ -949,6 +981,117 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _downloadBanner() {
+    return Obx(() {
+      final MediaDownloadStatus s = c.dlStatus.value;
+      if (s == MediaDownloadStatus.idle) return const SizedBox.shrink();
+
+      Widget body;
+      switch (s) {
+        case MediaDownloadStatus.downloading:
+        case MediaDownloadStatus.saving:
+          body = Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      s == MediaDownloadStatus.saving
+                          ? 'Saving file...'
+                          : c.dlKnown.value
+                          ? 'Downloading...  ${c.dlPercent}%'
+                          : 'Downloading...',
+                      style: const TextStyle(
+                          color: _C.text,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        minHeight: 6,
+                        value: c.dlKnown.value ? c.dlProgress.value : null,
+                        color: _C.accent,
+                        backgroundColor: _C.border,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: s == MediaDownloadStatus.downloading
+                    ? c.cancelDownload
+                    : null,
+                style: TextButton.styleFrom(foregroundColor: _C.danger),
+                child: const Text('Cancel'),
+              ),
+            ],
+          );
+          break;
+        case MediaDownloadStatus.success:
+          body = _bannerRow(
+              Icons.check_circle_rounded, _C.accent, 'Downloaded successfully');
+          break;
+        case MediaDownloadStatus.error:
+          body = _bannerRow(
+            Icons.error_outline_rounded,
+            _C.danger,
+            c.dlError.value.isEmpty ? 'Download failed.' : c.dlError.value,
+            retry: true,
+          );
+          break;
+        case MediaDownloadStatus.cancelled:
+          body = _bannerRow(
+              Icons.cancel_outlined, _C.muted, 'Download cancelled');
+          break;
+        case MediaDownloadStatus.idle:
+          body = const SizedBox.shrink();
+          break;
+      }
+
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: _C.surface.withOpacity(.95),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: _C.border),
+        ),
+        child: body,
+      );
+    });
+  }
+
+  Widget _bannerRow(IconData icon, Color color, String text,
+      {bool retry = false}) {
+    return Row(
+      children: [
+        Icon(icon, color: color, size: 20),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(text,
+              style: TextStyle(
+                  color: color == _C.muted ? _C.muted : _C.text,
+                  fontSize: 13)),
+        ),
+        if (retry)
+          TextButton(
+            onPressed: c.requestDownload,
+            style: TextButton.styleFrom(foregroundColor: _C.accent),
+            child: const Text('Retry'),
+          ),
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          tooltip: 'Dismiss',
+          onPressed: c.dismissDownload,
+          icon: const Icon(Icons.close_rounded, size: 18, color: _C.muted),
+        ),
+      ],
     );
   }
 
@@ -1125,9 +1268,8 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
       bar = Obx(() {
         final Duration pos = c.position.value;
         final Duration dur = c.duration.value;
-        final double maxMs = dur.inMilliseconds <= 0
-            ? 1
-            : dur.inMilliseconds.toDouble();
+        final double maxMs =
+        dur.inMilliseconds <= 0 ? 1 : dur.inMilliseconds.toDouble();
         final double curMs =
         pos.inMilliseconds.toDouble().clamp(0, maxMs).toDouble();
         return Row(
@@ -1182,7 +1324,9 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
             Text(
               pages > 0 ? "${c.pdfPage.value} / $pages" : "--",
               style: const TextStyle(
-                  color: _C.text, fontSize: 12.5, fontWeight: FontWeight.w700),
+                  color: _C.text,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700),
             ),
             const SizedBox(width: 6),
             _BorderIconButton(
@@ -1200,7 +1344,9 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
             Text(
               "${(c.zoom.value * 100).round()}%",
               style: const TextStyle(
-                  color: _C.mint, fontSize: 12, fontWeight: FontWeight.w700),
+                  color: _C.mint,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700),
             ),
             const SizedBox(width: 6),
             _BorderIconButton(
@@ -1271,7 +1417,8 @@ class _ViewerMessage extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: _C.muted, fontSize: 13.5, height: 1.4),
+              style: const TextStyle(
+                  color: _C.muted, fontSize: 13.5, height: 1.4),
             ),
             if (onRetry != null) ...[
               const SizedBox(height: 12),
@@ -1309,7 +1456,8 @@ class _Reveal extends StatelessWidget {
       curve: Interval(delayMs / total, 1.0, curve: Curves.easeOutCubic),
       builder: (context, v, ch) => Opacity(
         opacity: v.clamp(0.0, 1.0).toDouble(),
-        child: Transform.translate(offset: Offset(0, (1 - v) * 16), child: ch),
+        child:
+        Transform.translate(offset: Offset(0, (1 - v) * 16), child: ch),
       ),
       child: child,
     );

@@ -822,7 +822,6 @@ class _NotificationsDrawer extends StatelessWidget {
     }
   }
 }
-
 class _NoteTile extends StatelessWidget {
   final int index;
   final NotificationsInfoModel note;
@@ -851,6 +850,7 @@ class _NoteTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Date row
             Row(
               children: [
                 Icon(Icons.schedule_rounded,
@@ -859,8 +859,6 @@ class _NoteTile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     dateText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: _C.muted,
                       fontSize: 11.5,
@@ -872,6 +870,8 @@ class _NoteTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
+
+            // Message
             Text(
               message,
               style: TextStyle(
@@ -882,10 +882,13 @@ class _NoteTile extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Row(
+
+            // Your ID: wraps onto a new line instead of overflowing
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 4,
               children: [
                 const Icon(Icons.person_rounded, size: 14, color: _C.muted),
-                const SizedBox(width: 4),
                 const Text('Your ID: ',
                     style: TextStyle(color: _C.muted, fontSize: 12)),
                 Text(
@@ -1112,64 +1115,73 @@ class _ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: item.onTap,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: _C.surface.withOpacity(.88),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: _C.border),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(.2),
-              blurRadius: 10,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: _C.accent.withOpacity(.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _C.accent.withOpacity(.35)),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: item.onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 72),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: _C.surface.withOpacity(.88),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: _C.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(.2),
+                blurRadius: 10,
+                offset: const Offset(0, 6),
               ),
-              child: Icon(item.icon, color: _C.accent, size: 21),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: _C.text,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      height: 1.25,
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: _C.accent.withOpacity(.12),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: _C.accent.withOpacity(.35)),
+                ),
+                child: Icon(item.icon, color: _C.accent, size: 21),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // No maxLines / overflow: text wraps fully, nothing is hidden.
+                    Text(
+                      item.title,
+                      softWrap: true,
+                      style: const TextStyle(
+                        color: _C.text,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    item.subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: _C.muted, fontSize: 12),
-                  ),
-                ],
+                    const SizedBox(height: 3),
+                    Text(
+                      item.subtitle,
+                      softWrap: true,
+                      style: const TextStyle(
+                        color: _C.muted,
+                        fontSize: 12,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            const Icon(Icons.chevron_right_rounded, color: _C.mint, size: 22),
-          ],
+              const SizedBox(width: 8),
+              const Icon(Icons.chevron_right_rounded, color: _C.mint, size: 22),
+            ],
+          ),
         ),
       ),
     );

@@ -1,10 +1,10 @@
-/// taskCompletePaymentId : 1
-/// paymentAmount : 54.32
-/// paymentDate : "2026-10-02T08:44:09.334327Z"
-/// bookId : 10
+/// taskCompletePaymentId : 2
+/// paymentAmount : 154
+/// paymentDate : "2026-12-16T19:24:48.698449Z"
+/// bookId : 5
 /// paymentMethod : "Domestic"
-/// paymentPhoto : "/uploads/provider-task-complete-payment/domestic/4eb8a39aa5824ded8a215ac6adaa1b0f.jpg"
-/// bookingInfos : null
+/// paymentPhoto : "/uploads/provider-task-complete-payment/domestic/0fa00acbd8e04c4a8dbbfcb491578b82.jpg"
+/// status : false
 
 class ProTaskCompPayInfoModel {
   ProTaskCompPayInfoModel({
@@ -14,14 +14,14 @@ class ProTaskCompPayInfoModel {
       num? bookId, 
       String? paymentMethod, 
       String? paymentPhoto, 
-      dynamic bookingInfos,}){
+      bool? status,}){
     _taskCompletePaymentId = taskCompletePaymentId;
     _paymentAmount = paymentAmount;
     _paymentDate = paymentDate;
     _bookId = bookId;
     _paymentMethod = paymentMethod;
     _paymentPhoto = paymentPhoto;
-    _bookingInfos = bookingInfos;
+    _status = status;
 }
 
   ProTaskCompPayInfoModel.fromJson(dynamic json) {
@@ -31,7 +31,7 @@ class ProTaskCompPayInfoModel {
     _bookId = json['bookId'];
     _paymentMethod = json['paymentMethod'];
     _paymentPhoto = json['paymentPhoto'];
-    _bookingInfos = json['bookingInfos'];
+    _status = json['status'];
   }
   num? _taskCompletePaymentId;
   num? _paymentAmount;
@@ -39,21 +39,21 @@ class ProTaskCompPayInfoModel {
   num? _bookId;
   String? _paymentMethod;
   String? _paymentPhoto;
-  dynamic _bookingInfos;
+  bool? _status;
 ProTaskCompPayInfoModel copyWith({  num? taskCompletePaymentId,
   num? paymentAmount,
   String? paymentDate,
   num? bookId,
   String? paymentMethod,
   String? paymentPhoto,
-  dynamic bookingInfos,
+  bool? status,
 }) => ProTaskCompPayInfoModel(  taskCompletePaymentId: taskCompletePaymentId ?? _taskCompletePaymentId,
   paymentAmount: paymentAmount ?? _paymentAmount,
   paymentDate: paymentDate ?? _paymentDate,
   bookId: bookId ?? _bookId,
   paymentMethod: paymentMethod ?? _paymentMethod,
   paymentPhoto: paymentPhoto ?? _paymentPhoto,
-  bookingInfos: bookingInfos ?? _bookingInfos,
+  status: status ?? _status,
 );
   num? get taskCompletePaymentId => _taskCompletePaymentId;
   num? get paymentAmount => _paymentAmount;
@@ -61,7 +61,7 @@ ProTaskCompPayInfoModel copyWith({  num? taskCompletePaymentId,
   num? get bookId => _bookId;
   String? get paymentMethod => _paymentMethod;
   String? get paymentPhoto => _paymentPhoto;
-  dynamic get bookingInfos => _bookingInfos;
+  bool? get status => _status;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -71,7 +71,7 @@ ProTaskCompPayInfoModel copyWith({  num? taskCompletePaymentId,
     map['bookId'] = _bookId;
     map['paymentMethod'] = _paymentMethod;
     map['paymentPhoto'] = _paymentPhoto;
-    map['bookingInfos'] = _bookingInfos;
+    map['status'] = _status;
     return map;
   }
 

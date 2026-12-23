@@ -2931,7 +2931,8 @@ public async Task<IActionResult> DeleteAdvancePaymentInfo(
                         PaymentAmount = p.PaymentAmount,
                         PaymentMethod = p.PaymentMethod,
                         PaymentPhoto = p.PaymentPhoto,
-                        PaymentDate = p.PaymentDate
+                        PaymentDate = p.PaymentDate,
+                        Status = p.Status
                     };
                 }
 
@@ -3009,10 +3010,12 @@ public async Task<IActionResult> DeleteAdvancePaymentInfo(
                         InternationalPriceDiscount = service?.InternationalPriceDiscount ?? 0
                     };
 
+
                     var bookingPayments = paymentList
                         .Where(x => x.BookId == booking.BookId)
                         .OrderByDescending(x => x.TaskCompletePaymentId)
                         .ToList();
+
 
                     if (bookingPayments.Count == 0)
                     {
@@ -3022,8 +3025,10 @@ public async Task<IActionResult> DeleteAdvancePaymentInfo(
                             PaymentInfo = null
                         });
                     }
+
                     else
                     {
+
                         foreach (var pay in bookingPayments)
                         {
                             result.Add(new AdminTaskCompletePaymentDTO
@@ -3043,14 +3048,14 @@ public async Task<IActionResult> DeleteAdvancePaymentInfo(
 
                 foreach (var pay in orphanPayments)
                 {
+
                     result.Add(new AdminTaskCompletePaymentDTO
                     {
                         BookingInfo = null,
                         PaymentInfo = ToPaymentDto(pay)
                     });
-                }
 
-             
+                }
 
                 return Ok(result);
             }
@@ -4990,6 +4995,78 @@ User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 return StatusCode(500, ex.Message);
             }
         }
+
+        [Authorize(Policy = "RequireAdminRole")]
+        [HttpPut("updatetaskcompletepaymentstatus")]
+        public async Task<IActionResult> UpdateTaskCompletePaymentStatus(
+    [FromBody] ProTaskCompPayUpdStatus model)
+        {
+            try
+            {
+
+                // 1. Validate request
+                if (!ModelState.IsValid)
+                {
+                    return StatusCode(504, 2);
+                }
+
+                // 2. Get Admin Number from JWT
+                var AdminClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+
+                if (AdminClaim == null ||
+                    !int.TryParse(AdminClaim.Value, out int AdminNumber))
+                {
+                    return StatusCode(401, 3);
+                }
+
+                // 3. Verify Admin account and LoginAccess
+                var AdminInfo = await Database.UserInfos
+                    .FirstOrDefaultAsync(x => x.UserNumber == AdminNumber);
+
+                if (AdminInfo == null)
+                {
+                    return StatusCode(401, 3);
+                }
+
+                if (AdminInfo.LoginAccess == false)
+                {
+                    return StatusCode(506, 3);
+                }
+
+                // 4. Find payment using BOTH Payment ID and Booking ID
+                var PaymentInfo = await Database.ProTaskCompletePaymentInfos
+                    .FirstOrDefaultAsync(x =>
+                        x.TaskCompletePaymentId == model.TaskCompletePaymentId &&
+                        x.BookId == model.BookId);
+
+                if (PaymentInfo == null)
+                {
+                    return StatusCode(507, 2);
+                }
+
+                // 5. Toggle payment status
+                PaymentInfo.Status = !(PaymentInfo.Status ?? false);
+
+                // 6. Save changes
+                await Database.SaveChangesAsync();
+
+                // 7. Return success
+                return StatusCode(200, 1);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, 0);
+            }
+        }
+
+
+
+
+
+
+
+
+
 
 
 

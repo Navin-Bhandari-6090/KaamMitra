@@ -1013,7 +1013,9 @@ class Header extends StatelessWidget {
                               width: width,
                               onTap: () async {
                                 try {
-                                  if (UserLogin == true) {
+                                  if (UserLogin == true)
+                                  {
+
                                     final box =
                                     await Hive.openBox(
                                       'User_Data',
@@ -1027,9 +1029,6 @@ class Header extends StatelessWidget {
 
                                     String? User_Role =
                                     box.get('user_role');
-
-                                    print("header token");
-                                    print(Jwt_Token);
 
                                     if (User_Role ==
                                         "provider") {

@@ -76,9 +76,7 @@ class _BookingProTaskCompletePayState extends State<BookingProTaskCompletePay> {
   }
 
   @override
-  Widget build(BuildContext context)
-  {
-
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _C.bg,
       appBar: AppBar(
@@ -169,7 +167,12 @@ class _BookingProTaskCompletePayState extends State<BookingProTaskCompletePay> {
                       ),
                       SliverPadding(
                         padding: EdgeInsets.fromLTRB(hPad, 18, hPad, 40),
-                        sliver: SliverToBoxAdapter(child: _Content(c: c, Current_User_JwtToken: widget.User_JwtToken,)),
+                        sliver: SliverToBoxAdapter(
+                          child: _Content(
+                            c: c,
+                            Current_User_JwtToken: widget.User_JwtToken,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -180,7 +183,6 @@ class _BookingProTaskCompletePayState extends State<BookingProTaskCompletePay> {
         ],
       ),
     );
-
   }
 }
 
@@ -384,7 +386,8 @@ class _ActionButton extends StatelessWidget {
                 _C.accent.withOpacity(disabled ? .45 : 1),
                 _C.mint.withOpacity(disabled ? .45 : 1)
               ]),
-              color: danger ? _C.danger.withOpacity(disabled ? .06 : .12) : null,
+              color:
+              danger ? _C.danger.withOpacity(disabled ? .06 : .12) : null,
               border: danger
                   ? Border.all(color: _C.danger.withOpacity(.6), width: 1.2)
                   : null,
@@ -652,7 +655,8 @@ class _Header extends StatelessWidget {
                     spreadRadius: 1),
               ],
             ),
-            child: const Icon(Icons.receipt_long_rounded, color: _C.bg, size: 30),
+            child:
+            const Icon(Icons.receipt_long_rounded, color: _C.bg, size: 30),
           ),
         ),
         const SizedBox(height: 14),
@@ -669,9 +673,7 @@ class _Header extends StatelessWidget {
         const SizedBox(height: 12),
         Obx(() {
           if (c.isLoading.value) {
-            return const
-
-            _Chip(
+            return const _Chip(
                 icon: Icons.sync_rounded, text: "Loading…", color: _C.muted);
           }
           // Distinct bookings (a booking with many payments counts once).
@@ -717,9 +719,8 @@ class _Toolbar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              gradient: sel
-                  ? const LinearGradient(colors: [_C.accent, _C.mint])
-                  : null,
+              gradient:
+              sel ? const LinearGradient(colors: [_C.accent, _C.mint]) : null,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -888,7 +889,11 @@ class _Content extends StatelessWidget {
                       : 'p_${items[i].paymentInfo?.taskCompletePaymentId}_$i'),
                   index: i,
                   child: tab == 0
-                      ? _BookingCard(c: c, m: items[i], Current_User_JwtToken: Current_User_JwtToken,)
+                      ? _BookingCard(
+                    c: c,
+                    m: items[i],
+                    Current_User_JwtToken: Current_User_JwtToken,
+                  )
                       : _PaymentCard(c: c, m: items[i]),
                 ),
               ),
@@ -929,7 +934,11 @@ class _BookingCard extends StatelessWidget {
   final String Current_User_JwtToken;
   final BookProTaskCompGetx c;
   final AdminTaskCompletePaymentModel m;
-  const _BookingCard({required this.c, required this.m, required this.Current_User_JwtToken});
+  const _BookingCard({
+    required this.c,
+    required this.m,
+    required this.Current_User_JwtToken,
+  });
 
   Widget _status(String label, bool? v) {
     final bool on = v == true;
@@ -941,9 +950,7 @@ class _BookingCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context)
-  {
-
+  Widget build(BuildContext context) {
     final b = m.bookingInfo;
     final p = m.paymentInfo;
     final num? bookId = b?.bookId;
@@ -1068,7 +1075,8 @@ class _BookingCard extends StatelessWidget {
                 _numStr(b?.ratingValueUser)),
             _Info(Icons.straighten_rounded, "Distance", _numStr(b?.distance)),
             _Info(Icons.schedule_rounded, "Created", _fmtDate(b?.createdAt)),
-            _Info(Icons.play_arrow_rounded, "Start date", _fmtDate(b?.startDate)),
+            _Info(Icons.play_arrow_rounded, "Start date",
+                _fmtDate(b?.startDate)),
             _Info(Icons.stop_rounded, "End date", _fmtDate(b?.endDate)),
           ]),
 
@@ -1079,46 +1087,53 @@ class _BookingCard extends StatelessWidget {
           const _SectionTitle(icon: Icons.bolt_rounded, text: "Actions"),
           const SizedBox(height: 12),
 
-          SizedBox(height: 10,),
-
-          ElevatedButton(onPressed: (){
-            try{
-              if(b!.bookingFile==null || b!.bookingFile!.isEmpty)
-              {
-                Toast.Toastmsg("No file available.");
+          ElevatedButton(
+            onPressed: () {
+              try {
+                if (b?.bookingFile == null || b!.bookingFile!.isEmpty) {
+                  Toast.Toastmsg("No file available.");
+                  return;
+                }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ViewBookFile(
+                      Current_User_JwtToken: Current_User_JwtToken,
+                      FilePath: b.bookingFile!,
+                    ),
+                  ),
+                );
+              } catch (obj) {
                 return;
               }
-
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                return ViewBookFile(Current_User_JwtToken:Current_User_JwtToken, FilePath: b.bookingFile!,);
-              },
-              )
-              );
-
-            }catch(obj){
-              return;
-            }
-
-          }, child: Text("View file.")),
-
-          SizedBox(height: 10,),
-          ElevatedButton(onPressed: (){
-            try{
-              if(b!.bookingVideo==null || b!.bookingVideo!.isEmpty){
-                Toast.Toastmsg("No video available.");
+            },
+            child: const Text("View file."),
+          ),
+          const SizedBox(height: 10),
+          ElevatedButton(
+            onPressed: () {
+              try {
+                if (b?.bookingVideo == null || b!.bookingVideo!.isEmpty) {
+                  Toast.Toastmsg("No video available.");
+                  return;
+                }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ViewBookVideo(
+                      Current_User_JwtToken: Current_User_JwtToken,
+                      VideoPath: b.bookingVideo!,
+                    ),
+                  ),
+                );
+              } catch (obj) {
                 return;
               }
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                return ViewBookVideo(Current_User_JwtToken:Current_User_JwtToken, VideoPath: b.bookingVideo!,);
-              },
-              )
-              );
+            },
+            child: const Text("View video."),
+          ),
+          const SizedBox(height: 10),
 
-            }catch(obj){
-              return;
-            }
-          }, child: Text("View video.")),
-          SizedBox(height: 10,),
           // -- change provider task complete (inputs ABOVE button) --
           _ActionGroup(
             title: "Change provider task complete",
@@ -1145,7 +1160,6 @@ class _BookingCard extends StatelessWidget {
                     ? null
                     : () async {
                   try {
-
                     final bool ok = await _confirm(
                       title: "Change task complete?",
                       message:
@@ -1154,13 +1168,11 @@ class _BookingCard extends StatelessWidget {
                       icon: Icons.published_with_changes_rounded,
                     );
                     if (!ok) return;
-
                     await c.changeProTaskComplete(
                       context: context,
                       providerNumber: providerNumber,
                       bookId: bookId,
                     );
-
                   } catch (obj) {
                     print(obj.toString());
                   }
@@ -1214,13 +1226,11 @@ class _BookingCard extends StatelessWidget {
         ],
       ),
     );
-
-
   }
 }
 
 // =============================================================================
-// PAYMENT CARD — details + photo (normal & full screen) + delete
+// PAYMENT CARD — details, verification status, photo, actions
 // Works for orphan payments too (bookingInfo == null).
 // =============================================================================
 class _PaymentCard extends StatelessWidget {
@@ -1237,6 +1247,17 @@ class _PaymentCard extends StatelessWidget {
     final String method = _txt(p?.paymentMethod);
     final bool domestic = method.toLowerCase() == 'domestic';
     final String url = c.buildUrl(p?.paymentPhoto);
+
+    final bool? status = c.paymentStatusOf(m);
+    final bool verified = status == true;
+    final bool missing = status == null;
+    final String currentLabel = missing
+        ? "Data not available"
+        : (verified ? "Verified" : "Not verified");
+    final String nextWord = verified ? "not verified" : "verified";
+    final String nextLabel = missing
+        ? "Set verification"
+        : (verified ? "Mark as not verified" : "Mark as verified");
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
@@ -1302,11 +1323,16 @@ class _PaymentCard extends StatelessWidget {
                     color: _C.warn),
               ),
             ],
-            const SizedBox(height: 16),
+
+            // ---------------- verification ----------------
+            const SizedBox(height: 14),
+            _VerificationBanner(status: status),
 
             // ---------------- amount ----------------
+            const SizedBox(height: 16),
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
+              padding:
+              const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 gradient: LinearGradient(colors: [
@@ -1336,7 +1362,9 @@ class _PaymentCard extends StatelessWidget {
               _Info(Icons.tag_rounded, "Payment ID", _numStr(payId)),
               _Info(Icons.numbers_rounded, "Book ID", _numStr(bookId)),
               _Info(Icons.credit_card_rounded, "Method", method),
-              _Info(Icons.schedule_rounded, "Paid on", _fmtDate(p?.paymentDate)),
+              _Info(Icons.verified_outlined, "Verification", currentLabel),
+              _Info(Icons.schedule_rounded, "Paid on",
+                  _fmtDate(p?.paymentDate)),
             ]),
 
             // ---------------- photo ----------------
@@ -1385,6 +1413,58 @@ class _PaymentCard extends StatelessWidget {
             const SizedBox(height: 18),
             const _SectionTitle(icon: Icons.bolt_rounded, text: "Actions"),
             const SizedBox(height: 12),
+
+            // -- change verification (confirm first) --
+            _ActionGroup(
+              title: "Verification status",
+              hint:
+              "Change the KaamMitra verification status of this payment. You will be asked to confirm first.",
+              fields: [
+                _ReadField(
+                    label: "Payment ID",
+                    value: _numStr(payId),
+                    icon: Icons.numbers_rounded),
+                _ReadField(
+                    label: "Current status",
+                    value: currentLabel,
+                    icon: Icons.verified_outlined),
+              ],
+              button: Obx(() {
+                final String key = 'ver_${payId?.toInt()}';
+                final bool busy = c.busyKey.value.isNotEmpty;
+                return _ActionButton(
+                  label: nextLabel,
+                  icon: verified
+                      ? Icons.gpp_bad_rounded
+                      : Icons.verified_rounded,
+                  loading: c.busyKey.value == key,
+                  onTap: (busy || payId == null || bookId == null)
+                      ? null
+                      : () async {
+                    try {
+                      final bool ok = await _confirm(
+                        title: "Change verification?",
+                        message:
+                        "Payment #${_numStr(payId)} (Book #${_numStr(bookId)}) will be marked as $nextWord.",
+                        confirmLabel: "Confirm",
+                        icon: Icons.verified_rounded,
+                      );
+                      if (!ok) return;
+                      await c.changeVerificationAction(
+                        context: context,
+                        paymentId: payId,
+                        bookId: bookId,
+                      );
+                    } catch (obj) {
+                      print(obj.toString());
+                    }
+                  },
+                );
+              }),
+            ),
+
+            // -- delete payment (last) --
+            const SizedBox(height: 14),
             _ActionGroup(
               danger: true,
               title: "Delete task complete payment",
@@ -1428,6 +1508,65 @@ class _PaymentCard extends StatelessWidget {
           ],
         );
       }),
+    );
+  }
+}
+
+/// KaamMitra verification result: true = verified, false = not verified,
+/// null = data not available.
+class _VerificationBanner extends StatelessWidget {
+  final bool? status;
+  const _VerificationBanner({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool missing = status == null;
+    final bool verified = status == true;
+
+    final Color tone = missing ? _C.muted : (verified ? _C.accent : _C.danger);
+    final IconData icon = missing
+        ? Icons.help_outline_rounded
+        : (verified ? Icons.verified_rounded : Icons.gpp_bad_rounded);
+    final String title = missing
+        ? "Data not available"
+        : (verified ? "Verified by KaamMitra" : "Not verified by KaamMitra");
+    final String subtitle = missing
+        ? "Verification status is not available for this payment."
+        : (verified
+        ? "This transaction has been verified by the KaamMitra community."
+        : "This transaction has not been verified yet.");
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: tone.withOpacity(.10),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: tone.withOpacity(.4)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: tone, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        color: tone,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(subtitle,
+                    style: const TextStyle(
+                        color: _C.muted, fontSize: 12, height: 1.4)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1746,13 +1885,40 @@ class _AmbientBackground extends StatelessWidget {
         return Stack(
           clipBehavior: Clip.hardEdge,
           children: [
-            _blob(left: -w * .18, top: -h * .12, size: base * .70, color: _C.accent, opacity: .16),
-            _blob(right: -w * .22, top: h * .28, size: base * .60, color: _C.mint, opacity: .12),
-            _blob(left: w * .08, bottom: -h * .22, size: base * .75, color: _C.accent, opacity: .12),
-            _bubble(right: w * .10, top: h * .06, size: (small * .16).clamp(40.0, 150.0).toDouble()),
-            _bubble(left: w * .06, top: h * .42, size: (small * .10).clamp(28.0, 100.0).toDouble()),
-            _bubble(right: w * .18, bottom: h * .10, size: (small * .20).clamp(50.0, 190.0).toDouble()),
-            _bubble(left: w * .40, bottom: h * .04, size: (small * .07).clamp(20.0, 70.0).toDouble()),
+            _blob(
+                left: -w * .18,
+                top: -h * .12,
+                size: base * .70,
+                color: _C.accent,
+                opacity: .16),
+            _blob(
+                right: -w * .22,
+                top: h * .28,
+                size: base * .60,
+                color: _C.mint,
+                opacity: .12),
+            _blob(
+                left: w * .08,
+                bottom: -h * .22,
+                size: base * .75,
+                color: _C.accent,
+                opacity: .12),
+            _bubble(
+                right: w * .10,
+                top: h * .06,
+                size: (small * .16).clamp(40.0, 150.0).toDouble()),
+            _bubble(
+                left: w * .06,
+                top: h * .42,
+                size: (small * .10).clamp(28.0, 100.0).toDouble()),
+            _bubble(
+                right: w * .18,
+                bottom: h * .10,
+                size: (small * .20).clamp(50.0, 190.0).toDouble()),
+            _bubble(
+                left: w * .40,
+                bottom: h * .04,
+                size: (small * .07).clamp(20.0, 70.0).toDouble()),
           ],
         );
       }),

@@ -2,6 +2,7 @@ import 'package:app/web/common%20widget/GreenTextfield.dart';
 import 'package:app/web/services/services_provider_service_select.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import '../../constant/Server_Database.dart';
 import '../../models/NoticeUserModel.dart';
 import '../../models/ServiceScreenServiceModel.dart';
@@ -43,6 +44,7 @@ class SelectServiceProviderInfoScreen extends StatefulWidget {
   final double Rating;
   final String Provider_User_Email;
   final String Provider_Service_Name;
+  //provider register service id
   final num ServiceId;
   final num Providernumber;
   final String ProRegServiceDescription;
@@ -1088,7 +1090,7 @@ class _SelectServiceProviderInfoScreenState
 
           const SizedBox(height: 22),
 
-          _stepHeader(number: "1", title: "Describe what you need"),
+          _stepHeader(number: "1", title: "Describe what you need.You cannot update later on so use your time and provide proper and final explanation."),
           const SizedBox(height: 12),
 
           GreenField(
@@ -1582,7 +1584,9 @@ class _SelectServiceProviderInfoScreenState
             role: widget.Current_User_Role,
             description: UserBookingDescriptionTextCont.text,
           );
-          if (error != null) {
+
+          if (error != null)
+          {
             Toast.Toastmsg(error);
             return;
           }
@@ -1591,6 +1595,14 @@ class _SelectServiceProviderInfoScreenState
           final bool confirmed = await _confirmBooking();
           if (!confirmed) return;
           if (!mounted) return;
+
+          final box =
+          await Hive.openBox(
+            'User_Data',
+          );
+
+          int? User_Number =
+          box.get('user_number');
 
           // 3. Booking + notifications (controller owns all API calls)
           await providerCont.bookService(
@@ -1602,6 +1614,7 @@ class _SelectServiceProviderInfoScreenState
             providerNumber: widget.Providernumber,
             distance: widget.Distance,
             description: UserBookingDescriptionTextCont.text.trim(),
+            User_Number: User_Number!,
           );
         } catch (e) {
           // debugPrint("Book now failed: $e");

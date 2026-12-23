@@ -1056,6 +1056,16 @@ class _PaymentCard extends StatelessWidget {
     final String? method = c.paymentMethodOf(p);
     final double? amount = c.paymentAmountOf(p);
     final String date = c.dateLabel(c.paymentDateOf(p));
+    final bool? status = c.paymentStatusOf(p);
+
+    final Color tone =
+    status == null ? _C.muted : (status ? _C.accent : _C.danger);
+    final IconData statusIcon = status == null
+        ? Icons.help_outline_rounded
+        : (status ? Icons.verified_rounded : Icons.gpp_bad_rounded);
+    final String statusText = status == null
+        ? "Data not available"
+        : (status ? "Verified" : "Not verified");
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -1076,13 +1086,24 @@ class _PaymentCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _Chip(icon: Icons.numbers_rounded, text: "#$number", color: _C.accent),
-                _Chip(icon: Icons.account_balance_wallet_outlined, text: _methodLabel(method)),
+                _Chip(
+                    icon: Icons.numbers_rounded,
+                    text: "#$number",
+                    color: _C.accent),
+                _Chip(
+                    icon: Icons.account_balance_wallet_outlined,
+                    text: _methodLabel(method)),
                 if (amount != null)
                   _Chip(icon: Icons.payments_outlined, text: _money(amount)),
-                _Chip(icon: Icons.schedule_rounded, text: date, color: _C.muted),
+                _Chip(
+                    icon: Icons.schedule_rounded,
+                    text: date,
+                    color: _C.muted),
+                _Chip(icon: statusIcon, text: statusText, color: tone),
               ],
             ),
+            const SizedBox(height: 12),
+            _VerificationBanner(status: status),
             const SizedBox(height: 12),
             SizedBox(
               width: w,
@@ -1091,14 +1112,18 @@ class _PaymentCard extends StatelessWidget {
                   ? const _PlaceholderBox(
                   icon: Icons.image_not_supported_outlined,
                   text: "No photo for this payment.")
-                  : _Frame(dark: true, child: _NetworkPhoto(url: url, dark: true)),
+                  : _Frame(
+                  dark: true,
+                  child: _NetworkPhoto(url: url, dark: true)),
             ),
             if (url.isNotEmpty) ...[
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: () => _fullscreen(
                     "Payment #$number · ${_methodLabel(method)}",
-                    _Frame(dark: true, child: _NetworkPhoto(url: url, dark: true))),
+                    _Frame(
+                        dark: true,
+                        child: _NetworkPhoto(url: url, dark: true))),
                 icon: const Icon(Icons.fullscreen_rounded, size: 20),
                 label: const Text("Full screen"),
                 style: _outlinedStyle(),
@@ -1107,6 +1132,65 @@ class _PaymentCard extends StatelessWidget {
           ],
         );
       }),
+    );
+  }
+}
+
+/// Shows the KaamMitra verification result for one payment.
+class _VerificationBanner extends StatelessWidget {
+  final bool? status;
+  const _VerificationBanner({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool missing = status == null;
+    final bool verified = status == true;
+
+    final Color tone =
+    missing ? _C.muted : (verified ? _C.accent : _C.danger);
+    final IconData icon = missing
+        ? Icons.help_outline_rounded
+        : (verified ? Icons.verified_rounded : Icons.gpp_bad_rounded);
+    final String title = missing
+        ? "Data not available"
+        : (verified ? "Verified by KaamMitra" : "Not verified by KaamMitra");
+    final String subtitle = missing
+        ? "Verification status is not available for this payment."
+        : (verified
+        ? "This transaction has been verified by the KaamMitra community."
+        : "This transaction has not been verified yet.");
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: tone.withOpacity(.10),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: tone.withOpacity(.4)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: tone, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        color: tone,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(subtitle,
+                    style: const TextStyle(
+                        color: _C.muted, fontSize: 12, height: 1.4)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -125,13 +125,12 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
         try {
           bookingCont.setSearchFocused(_searchFocusNode.hasFocus);
         } catch (e) {
-          // print("Focus listener failed: $e");
+          // ignore
         }
       });
 
       _loadEverything();
     } catch (e) {
-      // print("initState failed: $e");
       try {
         _entranceController.forward();
         bookingCont.setLoading(false);
@@ -148,7 +147,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
       SearchCont.dispose();
       _searchFocusNode.dispose();
     } catch (e) {
-      // print("dispose failed: $e");
+      // ignore
     }
     super.dispose();
   }
@@ -173,7 +172,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
         Toast.Toastmsg("Bookings refreshed.");
       }
     } catch (e) {
-      // print("Unexpected error in _onRefreshTap: $e");
+      // ignore
     }
   }
 
@@ -186,7 +185,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
         context: context,
       );
     } catch (e) {
-      // print("Unexpected error in _handleBellTap: $e");
+      // ignore
     }
   }
 
@@ -226,7 +225,6 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
       // Reload when coming back so any change shows up immediately.
       if (mounted) _loadEverything();
     } catch (e) {
-      // print("Unexpected error in _onBookingCardTap: $e");
       Toastget().Toastmsg("Couldn't open booking details. Please try again.");
     }
   }
@@ -250,6 +248,14 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
     } catch (e) {
       return _noData;
     }
+  }
+
+  String _fullDate(DateTime d) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    return "${d.day} ${months[d.month - 1]} ${d.year}";
   }
 
   // ============================================================
@@ -330,6 +336,11 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                                       _animatedSection(
                                         animation: _searchAnim,
                                         child: _buildSearchCard(isMobile),
+                                      ),
+                                      SizedBox(height: isMobile ? 12 : 16),
+                                      _animatedSection(
+                                        animation: _searchAnim,
+                                        child: _buildSortDateBar(isMobile),
                                       ),
                                       SizedBox(height: isMobile ? 18 : 24),
                                       _animatedSection(
@@ -433,7 +444,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                     try {
                       Navigator.of(context).pop();
                     } catch (e) {
-                      // print("Back failed: $e");
+                      // ignore
                     }
                   },
                   child: const SizedBox(
@@ -680,7 +691,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                       try {
                         Navigator.of(context).pop();
                       } catch (e) {
-                        // print("Close drawer failed: $e");
+                        // ignore
                       }
                     },
                   ),
@@ -868,7 +879,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                   .toSet()
                   .length;
             } catch (e) {
-              // print("Hero stats failed: $e");
+              // ignore
             }
             return Row(
               children: [
@@ -1051,8 +1062,8 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                         decoration: BoxDecoration(
                           color: _Theme.alert.withOpacity(0.08),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                              color: _Theme.alert.withOpacity(0.30)),
+                          border:
+                          Border.all(color: _Theme.alert.withOpacity(0.30)),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1116,7 +1127,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
   }
 
   // ============================================================
-  // SEARCH — filter bookings by booking ID
+  // SEARCH — filter bookings by booking ID or user ID
   // ============================================================
 
   Widget _buildSearchCard(bool isMobile) {
@@ -1177,7 +1188,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                   try {
                     bookingCont.changeSearchText(value);
                   } catch (e) {
-                    // print("Search failed: $e");
+                    // ignore
                   }
                 },
                 decoration: InputDecoration(
@@ -1211,7 +1222,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                           SearchCont.clear();
                           bookingCont.changeSearchText("");
                         } catch (e) {
-                          // print("Clear search failed: $e");
+                          // ignore
                         }
                       },
                     ),
@@ -1223,6 +1234,177 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
         ],
       ),
     );
+  }
+
+  // ============================================================
+  // SORT + DATE BAR
+  // ============================================================
+
+  Widget _buildSortDateBar(bool isMobile) {
+    return Obx(() {
+      final bool newest = bookingCont.sortNewestFirst.value;
+      final DateTime? day = bookingCont.selectedDate.value;
+
+      return Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(isMobile ? 12 : 14),
+        decoration: _cardDecoration(radius: 18),
+        child: Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _sortToggle(newest),
+            _dateButton(day),
+            if (day != null) _dateChip(day),
+          ],
+        ),
+      );
+    });
+  }
+
+  Widget _sortToggle(bool newest) {
+    Widget option(
+        String label, IconData icon, bool selected, VoidCallback onTap) {
+      final Color color = selected ? _Theme.mint : _Theme.mutedTextAlt;
+      return InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          decoration: BoxDecoration(
+            color: selected
+                ? _Theme.emerald.withOpacity(0.18)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: color),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: _Theme.surfaceBar,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _Theme.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          option("Newest", Icons.arrow_downward_rounded, newest,
+                  () => bookingCont.setSortNewestFirst(true)),
+          option("Oldest", Icons.arrow_upward_rounded, !newest,
+                  () => bookingCont.setSortNewestFirst(false)),
+        ],
+      ),
+    );
+  }
+
+  Widget _dateButton(DateTime? day) {
+    final bool active = day != null;
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => _pickDate(day),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: _Theme.surfaceBar,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: active ? _Theme.emerald.withOpacity(0.55) : _Theme.border,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.calendar_month_rounded,
+                size: 17, color: _Theme.mint),
+            const SizedBox(width: 7),
+            Text(
+              active ? "Change date" : "Pick a date",
+              style: const TextStyle(
+                color: _Theme.primaryText,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dateChip(DateTime day) {
+    return Container(
+      padding: const EdgeInsets.only(left: 12, right: 2, top: 2, bottom: 2),
+      decoration: BoxDecoration(
+        color: _Theme.emerald.withOpacity(0.10),
+        borderRadius: BorderRadius.circular(50),
+        border: Border.all(color: _Theme.emerald.withOpacity(0.28)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            _fullDate(day),
+            style: const TextStyle(
+              color: _Theme.mint,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          IconButton(
+            tooltip: "Clear date",
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+            icon: const Icon(Icons.close_rounded,
+                size: 16, color: _Theme.mutedTextAlt),
+            onPressed: () => bookingCont.setSelectedDate(null),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _pickDate(DateTime? current) async {
+    final DateTime now = DateTime.now();
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: current ?? now,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(now.year + 1, 12, 31),
+      helpText: "Select booking date",
+      builder: (context, child) => Theme(
+        data: ThemeData.dark().copyWith(
+          colorScheme: const ColorScheme.dark(
+            primary: _Theme.emerald,
+            onPrimary: _Theme.bgTop,
+            surface: _Theme.surface,
+          ),
+          dialogBackgroundColor: _Theme.surface,
+        ),
+        child: child!,
+      ),
+    );
+    if (picked != null) bookingCont.setSelectedDate(picked);
   }
 
   // ============================================================
@@ -1285,15 +1467,20 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
       }
 
       final List<BookingInfoModel> bookings = bookingCont.displayedBookings;
+      final DateTime? day = bookingCont.selectedDate.value;
 
       if (bookings.isEmpty) {
         final bool searching = bookingCont.searchText.value.trim().isNotEmpty;
+        final bool filtered = searching || day != null;
         return _stateShell(
           child: _stateContent(
-            icon:
-            searching ? Icons.search_off_rounded : Icons.event_busy_rounded,
-            title: searching ? "No matching booking" : "No bookings yet",
-            message: searching
+            icon: filtered
+                ? Icons.search_off_rounded
+                : Icons.event_busy_rounded,
+            title: filtered ? "No matching booking" : "No bookings yet",
+            message: day != null
+                ? "No bookings were created on ${_fullDate(day)}."
+                : searching
                 ? "Check the booking ID or user ID and try again."
                 : "New bookings will show up here as they come in.",
           ),
@@ -1306,7 +1493,8 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
           Padding(
             padding: const EdgeInsets.only(left: 4, bottom: 14),
             child: Text(
-              "${bookings.length} booking${bookings.length == 1 ? '' : 's'}",
+              "${bookings.length} booking${bookings.length == 1 ? '' : 's'}"
+                  "${day != null ? ' on ${_fullDate(day)}' : ''}",
               style: const TextStyle(
                 color: _Theme.mutedTextAlt,
                 fontSize: 12,
